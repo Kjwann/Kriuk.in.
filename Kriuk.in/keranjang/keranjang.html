@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keranjang Belanja - Kriuk.in</title>
+  <link rel="stylesheet" href="keranjang.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">Kriuk<span class="brand-dot">.in</span></a>
+
+        <div class="header-search" style="visibility: hidden; pointer-events: none;">
+          <input type="text" tabindex="-1">
+        </div>
+
+        <nav class="nav-links">
+          <a href="../index.html" class="nav-link">Beranda</a>
+          <a href="../katalog/katalog.html" class="nav-link">Katalog Produk</a>
+          <a href="../about/about.html" class="nav-link">About Us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="../katalog/katalog.html" class="btn btn-outline btn-sm">&larr; Lanjut Belanja</a>
+          <div id="authNavArea"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- breadcrumb -->
+  <div class="breadcrumb-bar alt">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="../index.html">Beranda</a> → <span>Keranjang Belanja</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- keranjang & ringkasan -->
+  <div class="main-content">
+    <div class="container">
+      <div class="checkout-layout" id="cartLayout">
+        
+        <!-- daftar produk -->
+        <div>
+          <!-- pilih semua -->
+          <div class="cart-select-all-bar" id="selectAllBar">
+            <label class="cart-checkbox-label">
+              <input type="checkbox" id="selectAllCheck" class="cart-checkbox" onchange="toggleSelectAll(this.checked)">
+              <span>Pilih Semua (<span id="selectedCountText">0</span> produk dicentang)</span>
+            </label>
+            <span style="font-size: 0.82rem; color: #97332D;">Produk yang dicentang yang akan di-checkout</span>
+          </div>
+
+          <div class="cart-table-wrap" id="cartItemsContainer"></div>
+        </div>
+
+        <!-- ringkasan pesanan -->
+        <div>
+          <div class="order-summary-card">
+            <h3 class="summary-heading">Ringkasan Pesanan</h3>
+
+            <div class="summary-row">
+              <span>Total Produk (<span id="checkedCountDisplay">0</span> terpilih)</span>
+              <strong id="subtotalDisplay">Rp 0</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Perkiraan Ongkos Kirim</span>
+              <span id="shippingDisplay">Rp 0</span>
+            </div>
+
+            <div class="summary-total">
+              <span>Total Tagihan</span>
+              <span id="totalDisplay" class="text-primary">Rp 0</span>
+            </div>
+
+            <button onclick="proceedToCheckout()" id="checkoutBtn" class="btn btn-primary btn-block btn-lg btn-scale mt-24">
+              Lanjut ke Checkout (<span id="checkoutBtnQty">0</span>) &rarr;
+            </button>
+
+            <div class="secure-note">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              <span>Transaksi Terenkripsi & Didukung Midtrans</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="wave-divider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><g fill="#97332D"><path d="M0 0v88C140 88 180 12 320 12 420 12 460 56 500 56c40 0 80-44 180-44 140 0 180 76 320 76V0Z" opacity=".5"/><path d="M0 0v36C125 36 160 84 285 84 410 84 440 20 500 20c60 0 90 64 215 64 125 0 160-48 285-48V0Z" opacity=".5"/><path d="M0 0v64C166.7 64 250 18 500 18s333.3 46 500 46V0Z" opacity=".5"/><path d="M0 0v46C125 14 250 14 375 46c62.5 16 95 26 125 26s62.5-10 125-26C750 14 875 14 1000 46V0Z"/></g></svg>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Kriuk.in. Hak Cipta Dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- script -->
+  <script src="../shared/app.js"></script>
+  <script src="keranjang.js"></script>
+</body>
+</html>

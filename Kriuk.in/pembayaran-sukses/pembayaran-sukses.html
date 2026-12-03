@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pembayaran Berhasil - Kriuk.in</title>
+  <link rel="stylesheet" href="pembayaran-sukses.css">
+</head>
+<body class="bg-soft-blue">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">
+          Kriuk<span class="brand-dot">.in</span>
+        </a>
+
+        <div class="header-search" style="visibility: hidden; pointer-events: none;">
+          <input type="text" tabindex="-1">
+        </div>
+
+        <nav class="nav-links">
+          <a href="../index.html" class="nav-link">Beranda</a>
+          <a href="../katalog/katalog.html" class="nav-link">Katalog Produk</a>
+          <a href="../about/about.html" class="nav-link">About Us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="../index.html" class="btn btn-outline btn-sm">Ke Beranda</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- kartu sukses -->
+  <div class="main-content center-screen-wrap">
+    <div class="card success-receipt-card animate-scale-in">
+      <div class="success-check-circle">✓</div>
+
+      <span class="badge badge-success mb-12">TRANSAKSI SUKSES</span>
+      <h1 class="success-title">Pembayaran Berhasil!</h1>
+      <p class="success-desc">
+        Terima kasih atas pesanan Anda. Tim dapur Sentra Kriuk sedang menyiapkan paket keripik renyah Anda agar tiba dengan sempurna.
+      </p>
+
+      <div class="receipt-box">
+        <div class="receipt-row">
+          <span>Nomor Pesanan:</span>
+          <strong id="receiptOrderId" class="text-primary">SK-849201</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Metode Pembayaran:</span>
+          <strong id="receiptMethod">QRIS / Midtrans</strong>
+        </div>
+        <div class="receipt-row">
+          <span>Status Pesanan:</span>
+          <span class="badge badge-amber" id="receiptStatus">Pesanan Diproses</span>
+        </div>
+        <div class="receipt-total-row">
+          <span>Total Terbayar:</span>
+          <strong id="receiptTotal">Rp 0</strong>
+        </div>
+      </div>
+
+      <div class="success-actions">
+        <a id="btnGoTracking" href="../tracking/tracking.html" class="btn btn-primary btn-block btn-lg btn-scale">
+          Lacak Pengiriman Pesanan &rarr;
+        </a>
+        <a href="../akun/akun.html" class="btn btn-outline btn-block">Lihat di Profil Akun Saya</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="site-footer footer-compact">
+    <div class="wave-divider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><g fill="#97332D"><path d="M0 0v88C140 88 180 12 320 12 420 12 460 56 500 56c40 0 80-44 180-44 140 0 180 76 320 76V0Z" opacity=".5"/><path d="M0 0v36C125 36 160 84 285 84 410 84 440 20 500 20c60 0 90 64 215 64 125 0 160-48 285-48V0Z" opacity=".5"/><path d="M0 0v64C166.7 64 250 18 500 18s333.3 46 500 46V0Z" opacity=".5"/><path d="M0 0v46C125 14 250 14 375 46c62.5 16 95 26 125 26s62.5-10 125-26C750 14 875 14 1000 46V0Z"/></g></svg>
+    </div>
+    <div class="container text-center">
+      <p>© 2026 Kriuk.in. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- script -->
+  <script src="../shared/app.js"></script>
+  <script src="pembayaran-sukses.js"></script>
+</body>
+</html>

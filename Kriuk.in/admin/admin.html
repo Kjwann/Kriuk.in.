@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Pengelola Toko - Kriuk.in Admin</title>
+  <link rel="stylesheet" href="admin.css">
+  <!-- Chart.js CDN untuk Visualisasi Grafik Laporan Admin -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-page admin-page">
+
+ <!-- adminkeren 123-->
+  <div id="adminSecurityGate" class="admin-gate-overlay">
+    <div class="admin-gate-card animate-scale-in">
+      <div style="width: 64px; height: 64px; border-radius: 50%; background: #FFF5D6; color: #97332D; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px auto;">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+        </svg>
+      </div>
+
+      <span class="badge badge-primary mb-8">ADMIN SECURITY CHECK</span>
+      <h2 style="font-size: 1.35rem; font-weight: 800; color: #4A1815; margin: 0 0 8px 0;">Portal Admin Kriuk.in</h2>
+      <p style="font-size: 0.86rem; color: #97332D; margin-bottom: 22px; line-height: 1.5;">
+        Silakan masukkan kode login admin khusus untuk mengakses dashboard toko.
+      </p>
+
+      <form onsubmit="handleAdminCodeVerify(event)" style="text-align: left;">
+        <div class="form-group mb-16">
+          <label class="form-label">Kode Login Admin</label>
+          <div class="form-input-wrap">
+            <span class="input-icon">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+            </span>
+            <input type="password" id="adminGateCode" class="form-input has-icon" placeholder="Ketik kode admin..." required autofocus>
+          </div>
+          <div id="adminGateError" class="form-error-msg hidden" style="color: #dc2626; font-size: 0.8rem; margin-top: 6px;">
+            ✕ Password salah
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg btn-scale mb-12">
+          Masuk ke Dashboard Admin &rarr;
+        </button>
+
+        <a href="../index.html" class="btn btn-outline btn-block btn-sm" style="text-align: center;">
+          &larr; Kembali ke Halaman Utama Toko
+        </a>
+      </form>
+    </div>
+  </div>
+
+  <!-- header admin -->
+  <header class="site-header admin-header">
+    <div class="container container-fluid">
+      <div class="nav-inner">
+        <div class="admin-brand-wrap">
+          <a href="../index.html" class="brand-logo">
+            Kriuk<span class="brand-dot">.in</span>
+            <span class="badge badge-dark-admin" style="background:#4A1815; color:#FFF5D6; font-size:0.65rem; margin-left:8px; padding:2px 8px; border-radius:6px;">ADMIN</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- portal admin -->
+  <div class="portal-layout">
+    
+    <!-- Sidebar Admin -->
+    <aside class="portal-sidebar">
+      <div class="sidebar-brand-box">
+        <div class="sidebar-section-label" style="font-size:0.75rem; color:#97332D; font-weight:700;">MANAJEMEN KRIUK.IN</div>
+        <div class="store-status-row" style="display:flex; align-items:center; gap:8px; margin-top:6px;">
+          <span class="status-dot-online"></span>
+          <span class="store-status-text" style="font-size:0.85rem; font-weight:700; color:#059669;">Toko Online Buka</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#dashboard" class="sidebar-item active" onclick="switchAdminTab('dashboard', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/>
+            <rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/>
+          </svg>
+          Dashboard Utama
+        </a>
+        <a href="#pesanan" class="sidebar-item" onclick="switchAdminTab('pesanan', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7.5 4.27 9 5.15"/>
+            <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+            <path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/>
+          </svg>
+          Kelola Pesanan
+        </a>
+        <a href="#katalog" id="sidebarKatalogItem" class="sidebar-item" onclick="switchAdminTab('katalog', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+          </svg>
+          Kelola Produk
+        </a>
+        <a href="#profil" id="sidebarProfilItem" class="sidebar-item" onclick="switchAdminTab('profil', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
+          </svg>
+          Kelola Profil
+        </a>
+        <a href="#rating" id="sidebarRatingItem" class="sidebar-item" onclick="switchAdminTab('rating', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+          Kelola Rating
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button onclick="handleAdminLogout()" class="sidebar-item btn-sidebar-logout">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+          </svg>
+          Logout Admin
+        </button>
+      </div>
+    </aside>
+
+    <!-- Konten Utama Admin -->
+    <main class="portal-body">
+      
+      <!-- Tab 1: Dashboard Utama -->
+      <div id="tabAdminDashboard" class="admin-tab-pane">
+        <div class="card admin-welcome-card mb-24">
+          <div class="admin-welcome-row" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+            <div>
+              <div style="display:flex; align-items:center; gap:10px; margin-bottom:4px;">
+                <h2 class="portal-heading" style="margin:0;">Dashboard Pengelola Kriuk.in</h2>
+                <span class="badge badge-success">Admin Terverifikasi</span>
+              </div>
+              <p class="portal-subtext">Kelola produk keripik, tambah produk baru, dan pantau status pesanan pelanggan.</p>
+            </div>
+            <button onclick="switchAdminTab('katalog', document.getElementById('sidebarKatalogItem')); openAddProductModal();" class="btn btn-primary btn-sm">
+              + Tambah Snack Baru
+            </button>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Total Penjualan</span></div>
+            <div class="kpi-value">Rp 48.750.000</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Total Pesanan</span></div>
+            <div class="kpi-value" id="adminTotalOrdersKpi">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Total Produk Katalog</span></div>
+            <div class="kpi-value" id="adminTotalProdsKpi">14</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-header"><span class="kpi-title">Rating Toko</span></div>
+            <div class="kpi-value">4.9 / 5.0</div>
+          </div>
+        </div>
+
+        <!-- grafik laporan penjualan -->
+        <div id="sectionAdminLaporan" class="mt-24 pt-10">
+          
+          <!-- Kop Surat Khusus Mode Print / Cetak PDF -->
+          <div class="print-header-letterhead">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; border-bottom:3px solid #4A1815; padding-bottom:12px; margin-bottom:20px;">
+              <div>
+                <h1 style="font-size:1.8rem; font-weight:900; margin:0; color:#4A1815;">Kriuk<span style="color:#97332D;">.in</span></h1>
+                <p style="margin:2px 0 0 0; font-size:0.9rem; font-weight:600; color:#334155;">Sentra Keripik Nusantara • Laporan Penjualan & Keuangan Resmi</p>
+                <span style="font-size:0.75rem; color:#97332D;">Alamat: Sentra Industri Snack Nusantara, Kota Malang • Hotline: 0812-9876-5432</span>
+              </div>
+              <div style="text-align:right;">
+                <span style="background:#97332D; color:#FFF5D6; font-size:0.8rem; font-weight:800; padding:4px 12px; border-radius:6px; display:inline-block;">LAPORAN PENJUALAN TOKO</span>
+                <div style="font-size:0.78rem; color:#97332D; margin-top:6px;" id="printReportDate">Dicetak pada: 23 Nov 2026</div>
+                <div style="font-size:0.88rem; font-weight:800; color:#4A1815; margin-top:2px;" id="printFilterPeriodText">Periode: Semua Waktu</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CARD FILTER LAPORAN -->
+          <div class="card card-p-24 mb-24 report-filter-card" style="border: 1px solid rgba(151, 51, 45, 0.18); border-radius: 16px;">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:16px; margin-bottom:18px;">
+              <div>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span style="width:10px; height:10px; border-radius:50%; background:#97332D;"></span>
+                  <h3 style="margin:0; font-size:1.15rem; font-weight:800; color:#4A1815;">Filter Grafik & Laporan Penjualan</h3>
+                </div>
+                <p style="margin:4px 0 0 0; font-size:0.84rem; color:#97332D;">
+                  Pilih rentang tanggal, bulan, atau tahun untuk melihat tren pemasukan/omset (garis hijau), pengeluaran/modal (garis merah), dan produk terlaris.
+                </p>
+              </div>
+              
+              <!-- Tombol Cetak Laporan & Export Data -->
+              <div style="display:flex; gap:10px;" class="no-print">
+                <button type="button" onclick="printReport()" class="btn btn-primary btn-sm" style="display:flex; align-items:center; gap:6px; box-shadow:0 2px 8px rgba(151, 51, 45,0.25);">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                  Cetak Laporan (Print / PDF)
+                </button>
+                <button type="button" onclick="exportReportCSV()" class="btn btn-outline btn-sm" style="display:flex; align-items:center; gap:6px; background:#FFF5D6;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                  Export Data CSV
+                </button>
+              </div>
+            </div>
+
+            <!-- Kontrol Filter Dinamis -->
+            <div style="background:#FFF5D6; padding:16px; border-radius:12px; border:1px solid rgba(151, 51, 45, 0.18); display:flex; flex-direction:column; gap:14px;">
+              <div style="display:flex; flex-wrap:wrap; align-items:center; gap:14px;">
+                
+                <!-- Pilihan Mode: Tanggal, Bulan, Tahun -->
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <label style="font-size:0.85rem; font-weight:700; color:#334155; white-space:nowrap;">Pilih Filter:</label>
+                  <select id="filterModeSelect" onchange="handleFilterModeChange()" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer; color:#4A1815;">
+                    <option value="tanggal">Filter Berdasarkan Tanggal</option>
+                    <option value="bulan">Filter Berdasarkan Bulan</option>
+                    <option value="tahun">Filter Berdasarkan Tahun</option>
+                  </select>
+                </div>
+
+                <!-- Input Tanggal (Muncul saat mode tanggal) -->
+                <div id="filterInputsTanggal" style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <label style="font-size:0.82rem; color:#97332D;">Dari Tanggal:</label>
+                  <input type="date" id="filterDateFrom" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; background:#FFF5D6;">
+                  <label style="font-size:0.82rem; color:#97332D;">Sampai Tanggal:</label>
+                  <input type="date" id="filterDateTo" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; background:#FFF5D6;">
+                </div>
+
+                <!-- Input Bulan (Muncul saat mode bulan) -->
+                <div id="filterInputsBulan" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <label style="font-size:0.82rem; color:#97332D;">Pilih Bulan:</label>
+                  <select id="filterMonthSelect" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; background:#FFF5D6; font-weight:600;">
+                    <option value="0">Januari</option>
+                    <option value="1">Februari</option>
+                    <option value="2">Maret</option>
+                    <option value="3">April</option>
+                    <option value="4">Mei</option>
+                    <option value="5">Juni</option>
+                    <option value="6">Juli</option>
+                    <option value="7">Agustus</option>
+                    <option value="8">September</option>
+                    <option value="9">Oktober</option>
+                    <option value="10" selected>November</option>
+                    <option value="11">Desember</option>
+                  </select>
+                  <select id="filterMonthYearSelect" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; background:#FFF5D6; font-weight:600;">
+                    <option value="2024">2024</option>
+                    <option value="2025">2025</option>
+                    <option value="2026" selected>2026</option>
+                    <option value="2027">2027</option>
+                  </select>
+                </div>
+
+                <!-- Input Tahun (Muncul saat mode tahun) -->
+                <div id="filterInputsTahun" style="display:none; align-items:center; gap:8px; flex-wrap:wrap;">
+                  <label style="font-size:0.82rem; color:#97332D;">Pilih Tahun:</label>
+                  <select id="filterYearSelect" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; background:#FFF5D6; font-weight:600;">
+                    <option value="2024">Tahun 2024</option>
+                    <option value="2025">Tahun 2025</option>
+                    <option value="2026" selected>Tahun 2026</option>
+                    <option value="2027">Tahun 2027</option>
+                  </select>
+                </div>
+
+                <!-- Tombol Terapkan -->
+                <button type="button" onclick="applyReportFilter()" class="btn btn-primary btn-sm" style="padding:7px 16px;">
+                  Terapkan Filter
+                </button>
+              </div>
+
+              <!-- Pilihan Cepat (Quick Filter Pills) -->
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap; border-top:1px solid rgba(151, 51, 45, 0.18); padding-top:10px;">
+                <span style="font-size:0.78rem; font-weight:700; color:#97332D;">Pilihan Cepat:</span>
+                <button type="button" class="btn-filter-pill" onclick="setQuickFilter('today', this)">Hari Ini</button>
+                <button type="button" class="btn-filter-pill" onclick="setQuickFilter('7days', this)">7 Hari Terakhir</button>
+                <button type="button" class="btn-filter-pill" onclick="setQuickFilter('thismonth', this)">Bulan Ini (Nov 2026)</button>
+                <button type="button" class="btn-filter-pill" onclick="setQuickFilter('thisyear', this)">Tahun Ini (2026)</button>
+                <button type="button" class="btn-filter-pill active" onclick="setQuickFilter('all', this)">Semua Waktu</button>
+                
+                <span id="activeFilterBadgeInfo" style="margin-left:auto; font-size:0.8rem; font-weight:700; color:#97332D; background:#FFF5D6; padding:3px 10px; border-radius:6px; border:1px solid rgba(151, 51, 45, 0.25);">
+                  Menampilkan: Semua Transaksi
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- RINGKASAN METRIK KEUANGAN PERIODE FILTER -->
+          <div class="kpi-grid mb-24">
+            <div class="kpi-card" style="border-left: 4px solid #10b981; background:#FFF5D6;">
+              <div class="kpi-header"><span class="kpi-title" style="color:#059669; font-weight:700;">● Pemasukan (Omset)</span></div>
+              <div class="kpi-value" id="kpiOmsetVal" style="color:#059669; font-size:1.45rem;">Rp 0</div>
+              <span style="font-size:0.75rem; color:#97332D;">Total penjualan kotor produk</span>
+            </div>
+            <div class="kpi-card" style="border-left: 4px solid #ef4444; background:#FFF5D6;">
+              <div class="kpi-header"><span class="kpi-title" style="color:#dc2626; font-weight:700;">● Pengeluaran (Modal)</span></div>
+              <div class="kpi-value" id="kpiModalVal" style="color:#dc2626; font-size:1.45rem;">Rp 0</div>
+              <span style="font-size:0.75rem; color:#97332D;">HPP bahan baku & kemasan (HPP)</span>
+            </div>
+            <div class="kpi-card" style="border-left: 4px solid #97332D; background:#FFF5D6;">
+              <div class="kpi-header"><span class="kpi-title" style="color:#97332D; font-weight:700;">● Laba Bersih (Profit)</span></div>
+              <div class="kpi-value" id="kpiProfitVal" style="color:#97332D; font-size:1.45rem;">Rp 0</div>
+              <span style="font-size:0.75rem; color:#97332D;">Omset dikurangi modal snack</span>
+            </div>
+            <div class="kpi-card" style="border-left: 4px solid #d97706; background:#FFF5D6;">
+              <div class="kpi-header"><span class="kpi-title" style="color:#d97706; font-weight:700;">● Volume Penjualan</span></div>
+              <div class="kpi-value" id="kpiVolumeVal" style="color:#d97706; font-size:1.45rem;">0 Pcs</div>
+              <span style="font-size:0.75rem; color:#97332D;" id="kpiTransactionsSub">Dari 0 pesanan selesai</span>
+            </div>
+          </div>
+
+          <!-- GRID 2 GRAFIK UTAMA -->
+          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap:24px; margin-bottom:24px;">
+            
+            <!-- Grafik 1: Line Chart (Digabung 1 Grafik: Pemasukan Hijau vs Pengeluaran Merah) -->
+            <div class="card card-p-24 chart-card" style="border: 1px solid rgba(151, 51, 45, 0.18); border-radius: 16px; background:#FFF5D6;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="width:8px; height:8px; border-radius:50%; background:#10b981;"></span>
+                    <h3 style="font-size:1.05rem; font-weight:800; color:#4A1815; margin:0;">Grafik 1: Tren Pemasukan & Pengeluaran</h3>
+                  </div>
+                  <p style="font-size:0.8rem; color:#97332D; margin:3px 0 0 0;">Perbandingan Omset Penjualan vs Pengeluaran Modal (Line Chart)</p>
+                </div>
+
+                <!-- Indikator Warna Garis Legenda -->
+                <div style="display:flex; gap:10px; font-size:0.78rem; font-weight:700;">
+                  <span style="display:flex; align-items:center; gap:6px; color:#065f46; background:#ecfdf5; padding:4px 10px; border-radius:6px; border:1px solid #a7f3d0;">
+                    <span style="width:14px; height:3px; background:#10b981; border-radius:2px;"></span> Pemasukan/Omset
+                  </span>
+                  <span style="display:flex; align-items:center; gap:6px; color:#991b1b; background:#fef2f2; padding:4px 10px; border-radius:6px; border:1px solid #fecaca;">
+                    <span style="width:14px; height:3px; background:#ef4444; border-radius:2px;"></span> Pengeluaran/Modal
+                  </span>
+                </div>
+              </div>
+
+              <div class="chart-box-wrapper">
+                <canvas id="revenueExpenseLineChart"></canvas>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:0.75rem; color:#97332D;">
+                <span>* Garis Hijau: Pemasukan • Garis Merah: Pengeluaran Modal</span>
+                <span>Satuan: Rupiah (IDR)</span>
+              </div>
+            </div>
+
+            <!-- Grafik 2: Bar Chart (Produk Paling Laris Sesuai Warna Tema Website) -->
+            <div class="card card-p-24 chart-card" style="border: 1px solid rgba(151, 51, 45, 0.18); border-radius: 16px; background:#FFF5D6;">
+              <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span style="width:8px; height:8px; border-radius:50%; background:#97332D;"></span>
+                    <h3 style="font-size:1.05rem; font-weight:800; color:#4A1815; margin:0;">Grafik 2: Produk Paling Laris</h3>
+                  </div>
+                  <p style="font-size:0.8rem; color:#97332D; margin:3px 0 0 0;">Ranking Varian Snack dengan Penjualan Tertinggi (Bar Chart)</p>
+                </div>
+              </div>
+
+              <div class="chart-box-wrapper">
+                <canvas id="topProductsBarChart"></canvas>
+              </div>
+              <div style="display:flex; justify-content:space-between; margin-top:10px; font-size:0.75rem; color:#97332D;">
+                <span>* Produk terlaris diurutkan berdasarkan pcs terjual</span>
+                <span>Satuan: Pcs</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- TABEL REKAPITULASI DETAIL PENJUALAN PER PRODUK -->
+          <div class="card card-p-24 mb-24" style="border: 1px solid rgba(151, 51, 45, 0.18); border-radius: 16px; background:#FFF5D6;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:1.02rem; font-weight:800; color:#4A1815; margin:0;">Tabel Rekapitulasi Produk & Profitabilitas</h3>
+                <p style="font-size:0.78rem; color:#97332D; margin:2px 0 0 0;">Rincian omset, modal pokok, dan margin laba bersih untuk masing-masing varian snack.</p>
+              </div>
+              <span class="badge badge-primary" id="tableFilterPeriodBadge">Semua Periode</span>
+            </div>
+
+            <!-- Toolbar Search, Filter, Sort Rekapitulasi -->
+            <div class="no-print" style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; background:#FFF5D6; padding:12px 14px; border-radius:12px; border:1px solid rgba(151, 51, 45, 0.18);">
+              <div style="flex:1; min-width:220px; position:relative;">
+                <input type="text" id="reportProductSearch" class="form-input" placeholder="Cari produk di rekapitulasi..." oninput="handleReportTableFilterChange()" style="padding-left:36px; font-size:0.84rem; background:#FFF5D6;">
+                <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#97332D; pointer-events:none;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <label style="font-size:0.8rem; font-weight:700; color:#97332D; white-space:nowrap;">Margin:</label>
+                  <select id="reportProductFilterMargin" onchange="handleReportTableFilterChange()" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.82rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                    <option value="all">Semua Margin</option>
+                    <option value="high">Margin Tinggi (≥ 35%)</option>
+                    <option value="standard">Margin Standar (< 35%)</option>
+                  </select>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <label style="font-size:0.8rem; font-weight:700; color:#97332D; white-space:nowrap;">Urutkan:</label>
+                  <select id="reportProductSort" onchange="handleReportTableFilterChange()" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.82rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                    <option value="qty-desc">Terlaris (Qty Pcs)</option>
+                    <option value="omset-desc">Omset Terbesar</option>
+                    <option value="profit-desc">Laba Terbesar</option>
+                    <option value="name-asc">Nama Produk (A-Z)</option>
+                  </select>
+                </div>
+
+                <span id="reportProductsCountBadge" class="badge badge-primary" style="font-size:0.75rem; padding:3px 8px;">0 Produk</span>
+              </div>
+            </div>
+
+            <div style="overflow-x:auto;">
+              <table class="table-modern" style="width:100%; border-collapse:collapse; font-size:0.85rem;">
+                <thead>
+                  <tr style="border-bottom:2px solid rgba(151, 51, 45, 0.18); color:#97332D; text-align:left; background:#FFF5D6;">
+                    <th style="padding:10px 12px;">NO</th>
+                    <th style="padding:10px 12px;">PRODUK SNACK</th>
+                    <th style="padding:10px 12px; text-align:center;">TERJUAL</th>
+                    <th style="padding:10px 12px;">MODAL / PCS</th>
+                    <th style="padding:10px 12px;">HARGA JUAL</th>
+                    <th style="padding:10px 12px; color:#059669;">TOTAL OMSET</th>
+                    <th style="padding:10px 12px; color:#dc2626;">TOTAL MODAL</th>
+                    <th style="padding:10px 12px; color:#97332D;">LABA BERSIH</th>
+                    <th style="padding:10px 12px; text-align:center;">MARGIN</th>
+                  </tr>
+                </thead>
+                <tbody id="reportProductsTableBody"></tbody>
+              </table>
+            </div>
+            <div id="reportProductsPaginationArea" class="no-print"></div>
+          </div>
+
+          <!-- CARD PESANAN TOKO DI DASHBOARD -->
+          <div class="card card-p-24 mb-24 no-print" style="border: 1px solid rgba(151, 51, 45, 0.18); border-radius: 16px; background:#FFF5D6;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px; flex-wrap:wrap; gap:10px;">
+              <div>
+                <h3 style="font-size:1.02rem; font-weight:800; color:#4A1815; margin:0;">Daftar Pesanan Toko (Dashboard)</h3>
+                <p style="font-size:0.78rem; color:#97332D; margin:2px 0 0 0;">Pantau dan kelola pesanan pelanggan langsung dari dashboard utama.</p>
+              </div>
+              <span id="dashboardOrdersCountBadge" class="badge badge-primary">0 Pesanan</span>
+            </div>
+
+            <!-- Toolbar Search, Filter, Sort Pesanan Dashboard -->
+            <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:16px; background:#FFF5D6; padding:12px 14px; border-radius:12px; border:1px solid rgba(151, 51, 45, 0.18);">
+              <div style="flex:1; min-width:220px; position:relative;">
+                <input type="text" id="dashboardOrdersSearch" class="form-input" placeholder="Cari no. pesanan, nama pembeli, hp..." oninput="handleDashboardOrdersFilterChange()" style="padding-left:36px; font-size:0.84rem; background:#FFF5D6;">
+                <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#97332D; pointer-events:none;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                </span>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <label style="font-size:0.8rem; font-weight:700; color:#97332D; white-space:nowrap;">Status:</label>
+                  <select id="dashboardOrdersFilterStatus" onchange="handleDashboardOrdersFilterChange()" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.82rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                    <option value="all">Semua Status</option>
+                    <option value="Pesanan Diproses">Pesanan Diproses</option>
+                    <option value="Menuju Lokasi">Menuju Lokasi</option>
+                    <option value="Pesanan Tiba">Pesanan Tiba</option>
+                  </select>
+                </div>
+
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <label style="font-size:0.8rem; font-weight:700; color:#97332D; white-space:nowrap;">Urutkan:</label>
+                  <select id="dashboardOrdersSort" onchange="handleDashboardOrdersFilterChange()" style="padding:6px 10px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.82rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                    <option value="newest">Waktu Terbaru</option>
+                    <option value="oldest">Waktu Terlama</option>
+                    <option value="total-desc">Total Tertinggi</option>
+                    <option value="total-asc">Total Terendah</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="dashboardOrdersTableContainer"></div>
+            <div id="dashboardOrdersPaginationArea"></div>
+          </div>
+
+          <!-- Kolom Tanda Tangan Cetak (Hanya tampil saat print / PDF) -->
+          <div class="print-signature-row" style="display:flex; justify-content:space-between; margin-top:40px; padding-top:20px; page-break-inside:avoid;">
+
+
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Tab 2: Kelola Pesanan -->
+      <div id="tabAdminPesanan" class="admin-tab-pane hidden">
+        <div class="portal-topbar">
+          <div>
+            <h2 class="portal-heading">Kelola Pesanan Pelanggan</h2>
+            <p class="portal-subtext">Pantau dan ubah status pengiriman pesanan (Diproses, Menuju Lokasi, Pesanan Tiba).</p>
+          </div>
+        </div>
+
+        <div class="card card-p-24">
+          <!-- Toolbar Search, Filter, Sort Pesanan -->
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:18px;">
+            <div style="flex:1; min-width:240px; position:relative;">
+              <input type="text" id="adminOrdersSearch" class="form-input" placeholder="Cari no. pesanan, nama pembeli, hp..." oninput="handleOrdersFilterChange()" style="padding-left:36px; font-size:0.86rem;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#97332D; pointer-events:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:0.82rem; font-weight:700; color:#97332D; white-space:nowrap;">Status:</label>
+                <select id="adminOrdersFilterStatus" onchange="handleOrdersFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                  <option value="all">Semua Status</option>
+                  <option value="Pesanan Diproses">Pesanan Diproses</option>
+                  <option value="Menuju Lokasi">Menuju Lokasi</option>
+                  <option value="Pesanan Tiba">Pesanan Tiba</option>
+                </select>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:0.82rem; font-weight:700; color:#97332D; white-space:nowrap;">Urutkan:</label>
+                <select id="adminOrdersSort" onchange="handleOrdersFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                  <option value="newest">Waktu Terbaru</option>
+                  <option value="oldest">Waktu Terlama</option>
+                  <option value="total-desc">Total Tertinggi</option>
+                  <option value="total-asc">Total Terendah</option>
+                </select>
+              </div>
+
+              <span id="adminOrdersCountBadge" class="badge badge-primary" style="font-size:0.78rem; padding:4px 10px;">0 Pesanan</span>
+            </div>
+          </div>
+
+          <div id="adminOrdersTableContainer"></div>
+          <div id="adminOrdersPaginationArea"></div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Katalog Produk -->
+      <div id="tabAdminKatalog" class="admin-tab-pane hidden">
+        <div class="portal-topbar">
+          <div>
+            <h2 class="portal-heading">Katalog Produk Toko</h2>
+            <p class="portal-subtext">Daftar semua varian snack yang aktif di website.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button onclick="openCategoryManageModal()" class="btn btn-outline btn-sm">+ Tambah Kategori</button>
+            <button onclick="openAddProductModal()" class="btn btn-primary btn-sm">+ Tambah Produk Baru</button>
+          </div>
+        </div>
+
+        <div class="card card-p-24">
+          <!-- Toolbar Search, Filter, Sort Katalog -->
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; margin-bottom:18px;">
+            <div style="flex:1; min-width:240px; position:relative;">
+              <input type="text" id="adminProductsSearch" class="form-input" placeholder="Cari nama snack, kategori, deskripsi..." oninput="handleAdminProductsFilterChange()" style="padding-left:36px; font-size:0.86rem;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#97332D; pointer-events:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:0.82rem; font-weight:700; color:#97332D; white-space:nowrap;">Kategori:</label>
+                <select id="adminProductsFilterCat" onchange="handleAdminProductsFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                  <option value="all">Semua Kategori</option>
+                </select>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:0.82rem; font-weight:700; color:#97332D; white-space:nowrap;">Urutkan:</label>
+                <select id="adminProductsSort" onchange="handleAdminProductsFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                  <option value="name-asc">Nama (A - Z)</option>
+                  <option value="name-desc">Nama (Z - A)</option>
+                  <option value="price-asc">Harga Termurah</option>
+                  <option value="price-desc">Harga Termahal</option>
+                  <option value="rating-desc">Rating Tertinggi</option>
+                </select>
+              </div>
+
+              <span id="adminProductsCountBadge" class="badge badge-primary" style="font-size:0.78rem; padding:4px 10px;">0 Produk</span>
+            </div>
+          </div>
+
+          <table class="table-modern" style="width:100%; text-align:left; border-collapse:collapse;">
+            <thead>
+              <tr style="border-bottom:2px solid rgba(151, 51, 45, 0.18); font-size:0.85rem; color:#97332D;">
+                <th style="padding:10px; width:45px;">NO.</th>
+                <th style="padding:10px;">PRODUK</th>
+                <th style="padding:10px;">KATEGORI</th>
+                <th style="padding:10px;">HARGA</th>
+                <th style="padding:10px;">RATING</th>
+                <th style="padding:10px;">AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="adminProductsTableBody"></tbody>
+          </table>
+          <div id="adminProductsPaginationArea"></div>
+        </div>
+      </div>
+
+      <!-- 4. KELOLA PROFIL PENGGUNA -->
+      <div id="tabAdminProfil" class="admin-tab-pane hidden">
+        <div class="portal-header-bar">
+          <div>
+            <h1 class="portal-title">Kelola Profil Pengguna</h1>
+            <p class="portal-subtitle">Lihat data profil pengguna yang sudah login (nama, email, no. HP, alamat, riwayat pemesanan) serta hapus akun yang melanggar kebijakan.</p>
+          </div>
+          <span id="adminProfilCountBadge" class="badge badge-primary" style="font-size:0.82rem; padding:6px 14px;">0 Pengguna</span>
+        </div>
+
+        <div class="card card-p-24">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid rgba(151, 51, 45, 0.14);">
+            <div style="position:relative; flex:1; min-width:240px; max-width:380px;">
+              <input type="text" id="adminProfilSearch" class="form-input" placeholder="Cari nama, email, no. HP, atau alamat..." oninput="handleAdminProfilesFilterChange()" style="padding-left:36px; font-size:0.86rem;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#97332D; pointer-events:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label style="font-size:0.82rem; font-weight:700; color:#97332D;">Status:</label>
+              <select id="adminProfilFilterStatus" onchange="handleAdminProfilesFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                <option value="all">Semua Pengguna</option>
+                <option value="online">Online</option>
+                <option value="offline">Offline</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="table-modern" style="width:100%; text-align:left; border-collapse:collapse;">
+              <thead>
+                <tr style="border-bottom:2px solid rgba(151, 51, 45, 0.18); font-size:0.85rem; color:#97332D;">
+                  <th style="padding:10px; width:45px;">NO.</th>
+                  <th style="padding:10px;">PENGGUNA</th>
+                  <th style="padding:10px;">EMAIL & NO. HP</th>
+                  <th style="padding:10px;">ALAMAT</th>
+                  <th style="padding:10px;">RIWAYAT PEMESANAN</th>
+                  <th style="padding:10px;">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="adminProfilTableBody"></tbody>
+            </table>
+          </div>
+          <div id="adminProfilPaginationArea"></div>
+        </div>
+      </div>
+
+      <!-- 5. KELOLA RATING & ULASAN -->
+      <div id="tabAdminRating" class="admin-tab-pane hidden">
+        <div class="portal-header-bar">
+          <div>
+            <h1 class="portal-title">Kelola Rating & Ulasan</h1>
+            <p class="portal-subtitle">Pantau asal produk dan pengirim rating, serta hapus ulasan yang melanggar kebijakan website.</p>
+          </div>
+          <span id="adminRatingCountBadge" class="badge badge-primary" style="font-size:0.82rem; padding:6px 14px;">0 Ulasan</span>
+        </div>
+
+        <div class="card card-p-24">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:24px; padding-bottom:16px; border-bottom:1px solid rgba(151, 51, 45, 0.14);">
+            <div style="position:relative; flex:1; min-width:240px; max-width:380px;">
+              <input type="text" id="adminRatingSearch" class="form-input" placeholder="Cari produk, nama pengulas, atau komentar..." oninput="handleAdminRatingsFilterChange()" style="padding-left:36px; font-size:0.86rem;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#97332D; pointer-events:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </div>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <label style="font-size:0.82rem; font-weight:700; color:#97332D;">Filter Bintang:</label>
+              <select id="adminRatingFilterStar" onchange="handleAdminRatingsFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(151, 51, 45, 0.25); font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                <option value="all">Semua Rating</option>
+                <option value="5">5 Bintang</option>
+                <option value="4">4 Bintang</option>
+                <option value="3">3 Bintang</option>
+                <option value="2">2 Bintang</option>
+                <option value="1">1 Bintang</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="overflow-x:auto;">
+            <table class="table-modern" style="width:100%; text-align:left; border-collapse:collapse;">
+              <thead>
+                <tr style="border-bottom:2px solid rgba(151, 51, 45, 0.18); font-size:0.85rem; color:#97332D;">
+                  <th style="padding:10px; width:45px;">NO.</th>
+                  <th style="padding:10px;">DARI PRODUK</th>
+                  <th style="padding:10px;">DARI SIAPA</th>
+                  <th style="padding:10px;">RATING</th>
+                  <th style="padding:10px;">ULASAN & TANGGAL</th>
+                  <th style="padding:10px;">AKSI</th>
+                </tr>
+              </thead>
+              <tbody id="adminRatingTableBody"></tbody>
+            </table>
+          </div>
+          <div id="adminRatingPaginationArea"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Modal Tambah Produk -->
+  <div id="addProductModal" class="modal-overlay">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeAddProductModal()">✕</button>
+      <h3 class="modal-title mb-6">Tambah Produk Baru</h3>
+      <p class="modal-subtitle mb-18">Masukkan detail snack untuk ditampilkan di katalog.</p>
+
+      <form onsubmit="handleCreateProductSubmit(event)">
+        <div class="form-group text-left">
+          <label class="form-label">Nama Snack</label>
+          <input type="text" id="newProdName" class="form-input" placeholder="Contoh: Keripik Singkong Keju" required>
+        </div>
+
+        <div class="grid-2-col text-left">
+          <div class="form-group">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+              <label class="form-label" style="margin-bottom:0;">Kategori</label>
+              <a href="javascript:void(0)" onclick="openCategoryManageModal()" style="font-size:0.75rem; color:#97332D; font-weight:600; text-decoration:underline;">+ Kategori Baru</a>
+            </div>
+            <select id="newProdCategory" class="form-input">
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Harga (IDR)</label>
+            <input type="number" id="newProdPrice" class="form-input" placeholder="25000" min="0" required>
+          </div>
+        </div>
+
+        <div class="grid-2-col text-left">
+          <div class="form-group">
+            <label class="form-label">Berat Bersih</label>
+            <input type="text" id="newProdWeight" class="form-input" value="200 gram">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Label / Badge</label>
+            <input type="text" id="newProdBadge" class="form-input" placeholder="Contoh: PEDAS NIKMAT, BARU">
+          </div>
+        </div>
+
+        <div class="form-group text-left">
+          <label class="form-label">Deskripsi Singkat</label>
+          <textarea id="newProdDesc" rows="2" class="form-input form-textarea" placeholder="Keripik renyah gurih bumbu rempah..."></textarea>
+        </div>
+
+        <div class="form-group text-left">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+            <label class="form-label" style="margin-bottom:0;">Foto Produk (Hingga 3 Foto)</label>
+            <span style="font-size:0.75rem; color:#97332D;">Foto 1: Utama &bull; Foto 2 & 3: Tambahan</span>
+          </div>
+
+          <input type="file" id="newProdPhotoInput_0" accept="image/*" style="display:none;" onchange="handleNewProductSlotPhotoChange(event, 0)">
+          <input type="file" id="newProdPhotoInput_1" accept="image/*" style="display:none;" onchange="handleNewProductSlotPhotoChange(event, 1)">
+          <input type="file" id="newProdPhotoInput_2" accept="image/*" style="display:none;" onchange="handleNewProductSlotPhotoChange(event, 2)">
+
+          <div class="photo-slots-grid">
+            <div id="newProdSlot_0" class="photo-slot-card" onclick="triggerNewProdSlotInput(0)">
+              <span class="photo-slot-badge">Foto 1 (Utama)</span>
+              <div class="photo-slot-empty-content">
+                <div class="photo-slot-empty-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <div class="photo-slot-empty-title">+ Upload</div>
+                <div class="photo-slot-empty-sub">Foto Utama</div>
+              </div>
+            </div>
+
+            <div id="newProdSlot_1" class="photo-slot-card" onclick="triggerNewProdSlotInput(1)">
+              <span class="photo-slot-badge">Foto 2</span>
+              <div class="photo-slot-empty-content">
+                <div class="photo-slot-empty-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <div class="photo-slot-empty-title">+ Upload</div>
+                <div class="photo-slot-empty-sub">Detail/Kemasan</div>
+              </div>
+            </div>
+
+            <div id="newProdSlot_2" class="photo-slot-card" onclick="triggerNewProdSlotInput(2)">
+              <span class="photo-slot-badge">Foto 3</span>
+              <div class="photo-slot-empty-content">
+                <div class="photo-slot-empty-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <div class="photo-slot-empty-title">+ Upload</div>
+                <div class="photo-slot-empty-sub">Tekstur/Penyajian</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.72rem; color:#97332D; margin-top:6px;">Format JPG, PNG, atau WEBP. Klik slot untuk memilih atau mengganti foto.</div>
+        </div>
+
+        <button type="submit" id="btnSubmitNewProduct" class="btn btn-primary btn-block">Simpan ke Katalog Produk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Edit Produk -->
+  <div id="editProductModal" class="modal-overlay">
+    <div class="modal-card">
+      <button type="button" class="modal-close-btn" onclick="closeEditProductModal()">✕</button>
+      <h3 class="modal-title mb-6">Edit Produk</h3>
+      <p class="modal-subtitle mb-18">Perbarui nama, deskripsi, foto, atau harga produk.</p>
+
+      <form onsubmit="handleEditProductSubmit(event)">
+        <input type="hidden" id="editProdId">
+
+        <div class="form-group text-left">
+          <label class="form-label">Nama Produk</label>
+          <input type="text" id="editProdName" class="form-input" placeholder="Nama produk snack..." required>
+        </div>
+
+        <div class="grid-2-col text-left">
+          <div class="form-group">
+            <label class="form-label">Harga (IDR)</label>
+            <input type="number" id="editProdPrice" class="form-input" placeholder="Contoh: 25000" min="0" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Label / Badge</label>
+            <input type="text" id="editProdBadge" class="form-input" placeholder="Contoh: PEDAS NIKMAT, BEST SELLER">
+          </div>
+        </div>
+
+        <div class="form-group text-left">
+          <label class="form-label">Kategori</label>
+          <select id="editProdCategory" class="form-input"></select>
+        </div>
+
+        <div class="form-group text-left">
+          <label class="form-label">Deskripsi Singkat</label>
+          <textarea id="editProdDesc" rows="2" class="form-input form-textarea" placeholder="Keripik renyah gurih bumbu rempah..."></textarea>
+        </div>
+
+        <div class="form-group text-left">
+          <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:4px;">
+            <label class="form-label" style="margin-bottom:0;">Foto Produk (Hingga 3 Foto)</label>
+            <span style="font-size:0.75rem; color:#97332D;">Foto 1: Utama &bull; Foto 2 & 3: Tambahan</span>
+          </div>
+
+          <input type="file" id="editProdPhotoInput_0" accept="image/*" style="display:none;" onchange="handleEditProductSlotPhotoChange(event, 0)">
+          <input type="file" id="editProdPhotoInput_1" accept="image/*" style="display:none;" onchange="handleEditProductSlotPhotoChange(event, 1)">
+          <input type="file" id="editProdPhotoInput_2" accept="image/*" style="display:none;" onchange="handleEditProductSlotPhotoChange(event, 2)">
+
+          <div class="photo-slots-grid">
+            <div id="editProdSlot_0" class="photo-slot-card" onclick="triggerEditProdSlotInput(0)">
+              <span class="photo-slot-badge">Foto 1 (Utama)</span>
+              <div class="photo-slot-empty-content">
+                <div class="photo-slot-empty-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <div class="photo-slot-empty-title">+ Upload</div>
+                <div class="photo-slot-empty-sub">Foto Utama</div>
+              </div>
+            </div>
+
+            <div id="editProdSlot_1" class="photo-slot-card" onclick="triggerEditProdSlotInput(1)">
+              <span class="photo-slot-badge">Foto 2</span>
+              <div class="photo-slot-empty-content">
+                <div class="photo-slot-empty-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <div class="photo-slot-empty-title">+ Upload</div>
+                <div class="photo-slot-empty-sub">Detail/Kemasan</div>
+              </div>
+            </div>
+
+            <div id="editProdSlot_2" class="photo-slot-card" onclick="triggerEditProdSlotInput(2)">
+              <span class="photo-slot-badge">Foto 3</span>
+              <div class="photo-slot-empty-content">
+                <div class="photo-slot-empty-icon">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+                  </svg>
+                </div>
+                <div class="photo-slot-empty-title">+ Upload</div>
+                <div class="photo-slot-empty-sub">Tekstur/Penyajian</div>
+              </div>
+            </div>
+          </div>
+          <div style="font-size:0.72rem; color:#97332D; margin-top:6px;">Format JPG, PNG, atau WEBP. Klik slot untuk memilih atau mengganti foto.</div>
+        </div>
+
+        <button type="submit" id="btnSubmitEditProduct" class="btn btn-primary btn-block">Simpan Perubahan</button>
+        <button type="button" class="btn btn-outline btn-block mt-8" onclick="closeEditProductModal()">Batal</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- modal detail profil -->
+  <div id="userProfileDetailModal" class="modal-overlay">
+    <div class="modal-card" style="max-width:640px;">
+      <button type="button" class="modal-close-btn" onclick="closeUserProfileDetailModal()">X</button>
+      <h3 class="modal-title mb-6">Detail Profil & Riwayat Pemesanan</h3>
+      <p class="modal-subtitle mb-18">Informasi lengkap akun pengguna (tanpa kata sandi).</p>
+      <div id="userProfileDetailContent"></div>
+    </div>
+  </div>
+
+  <!-- modal kelola kategori -->
+  <div id="categoryManageModal" class="modal-overlay">
+    <div class="modal-card" style="max-width:480px;">
+      <button type="button" class="modal-close-btn" onclick="closeCategoryManageModal()">X</button>
+      <h3 class="modal-title mb-6">Kelola Kategori Produk</h3>
+      <p class="modal-subtitle mb-18">Tambah, edit, atau hapus kategori produk snack.</p>
+
+      <div style="display:flex; gap:8px; margin-bottom:18px;">
+        <input type="text" id="newCategoryNameInput" class="form-input" placeholder="Nama kategori baru..." style="flex:1;">
+        <button onclick="handleAddCategory()" class="btn btn-primary btn-sm">Tambah</button>
+      </div>
+
+      <div id="categoryListContainer" style="max-height:300px; overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- script -->
+  <script src="../shared/app.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>

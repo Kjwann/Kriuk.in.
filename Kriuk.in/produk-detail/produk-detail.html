@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Produk Snack - Kriuk.in</title>
+  <link rel="stylesheet" href="produk-detail.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">Kriuk<span class="brand-dot">.in</span></a>
+
+        <div class="header-search" style="visibility: hidden; pointer-events: none;">
+          <input type="text" tabindex="-1">
+        </div>
+
+        <nav class="nav-links">
+          <a href="../index.html" class="nav-link">Beranda</a>
+          <a href="../katalog/katalog.html" class="nav-link">Katalog Produk</a>
+          <a href="../about/about.html" class="nav-link">About Us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="cart-btn-wrap">
+            <a href="javascript:void(0)" onclick="App.requireAuth('melihat keranjang', () => window.location.href='../keranjang/keranjang.html')" class="cart-icon-btn" title="Keranjang Belanja">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+              </svg>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <div id="authNavArea"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- breadcrumb -->
+  <div class="breadcrumb-bar">
+    <div class="container">
+      <div class="breadcrumb-nav">
+        <a href="../index.html">Beranda</a> →
+        <a href="../katalog/katalog.html">Katalog Produk</a> →
+        <span id="breadcrumbTitle">Detail Snack</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- detail produk & ulasan -->
+  <div class="main-content">
+    <div class="container">
+      <div class="detail-grid" id="detailGrid"></div>
+
+      <!-- ulasan pelanggan -->
+      <div class="card detail-reviews-card mt-24">
+        <div class="reviews-header" style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 20px;">
+          <div>
+            <h3 class="reviews-title" style="margin: 0 0 4px 0;">Ulasan & Penilaian Pelanggan</h3>
+            <p class="reviews-subtitle" style="margin: 0; color: #97332D; font-size: 0.88rem;">Ditinjau oleh pembeli terverifikasi dari berbagai kota nusantara.</p>
+          </div>
+          <!-- tombol tulis ulasan -->
+          <div id="addReviewActionSlot"></div>
+        </div>
+
+        <div class="rating-summary-box">
+          <div class="rating-big-score">
+            <div class="rating-number" id="avgRatingScore">4.9</div>
+            <div class="rating-stars rating-stars-lg">★★★★★</div>
+            <span class="rating-total-text" id="totalReviewsCount">328 Ulasan</span>
+          </div>
+
+          <div class="rating-bars">
+            <div class="rating-bar-row">
+              <span>5 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill w-90"></div></div>
+              <span>90%</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>4 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill w-8"></div></div>
+              <span>8%</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>3 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill w-2"></div></div>
+              <span>2%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- daftar ulasan -->
+        <div id="reviewsList" class="reviews-list-stack mt-20"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- modal tulis ulasan -->
+  <div id="reviewModal" class="modal-overlay">
+    <div class="modal-card animate-scale-in" style="max-width: 520px; width: 100%;">
+      <button class="modal-close-btn" onclick="closeReviewModal()">✕</button>
+      
+      <div style="text-align: left; margin-bottom: 16px;">
+        <span class="badge badge-primary mb-6">PENILAIAN PRODUK</span>
+        <h3 class="modal-title" style="margin: 0;" id="reviewModalProdName">Beri Penilaian Produk</h3>
+        <p class="modal-subtitle" style="font-size: 0.82rem; margin-top: 4px;">Bagikan pengalaman rasa, kerenyahan, dan pelayanan kepada pembeli lain.</p>
+      </div>
+
+      <!-- pilih bintang -->
+      <div style="background: #FFF5D6; padding: 14px 18px; border-radius: 12px; margin-bottom: 16px; border: 1px solid #e2e8f0; text-align: center;">
+        <div style="font-size: 0.84rem; font-weight: 700; color: #475569; margin-bottom: 6px;">Kualitas Produk:</div>
+        <div class="star-rating-picker" style="justify-content: center;" id="starPicker">
+          <span onclick="setRatingVal(1)">★</span>
+          <span onclick="setRatingVal(2)">★</span>
+          <span onclick="setRatingVal(3)">★</span>
+          <span onclick="setRatingVal(4)">★</span>
+          <span onclick="setRatingVal(5)">★</span>
+        </div>
+        <div class="rating-feel-text mt-6" id="ratingFeelText" style="margin: 6px 0 0 0;">Sangat Puas ★★★★★</div>
+      </div>
+
+      <!-- pilih tag ulasan -->
+      <div style="text-align: left; margin-bottom: 14px;">
+        <label class="form-label mb-6">Karakteristik & Kelebihan Snack (Bisa pilih lebih dari satu):</label>
+        <div class="review-tag-cloud" id="tagCloud">
+          <span class="review-tag-chip selected" onclick="toggleTag(this)">Renyah Maksimal</span>
+          <span class="review-tag-chip selected" onclick="toggleTag(this)">Rasa Gurih Pas</span>
+          <span class="review-tag-chip" onclick="toggleTag(this)">Kemasan Rapi & Aman</span>
+          <span class="review-tag-chip" onclick="toggleTag(this)">Aroma Rempah Alami</span>
+          <span class="review-tag-chip" onclick="toggleTag(this)">Pengiriman Cepat</span>
+          <span class="review-tag-chip" onclick="toggleTag(this)">Bikin Nagih</span>
+        </div>
+      </div>
+
+      <!-- input ulasan -->
+      <div class="form-group text-left" style="margin-bottom: 14px;">
+        <label class="form-label">Ulasan Lengkap Anda:</label>
+        <textarea id="reviewTextInput" rows="3" class="form-input form-textarea" placeholder="Ceritakan kerenyahan keripik, rasa bumbu, dan kondisi paket saat diterima..."></textarea>
+      </div>
+
+      <!-- upload foto -->
+      <div style="text-align: left; margin-bottom: 20px;">
+        <label class="form-label mb-6">Tambah Foto Bukti / Kemasan (Format Gambar):</label>
+        <div class="photo-upload-zone" onclick="document.getElementById('reviewPhotoInput').click()">
+          <input type="file" id="reviewPhotoInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#97332D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin: 0 auto 6px auto; display: block;">
+            <rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/>
+          </svg>
+          <span style="font-size: 0.82rem; font-weight: 600; color: #97332D;">+ Tambah Foto Produk</span>
+          <div style="font-size: 0.74rem; color: #97332D; margin-top: 2px;">Format JPG, PNG, atau WEBP</div>
+        </div>
+
+        <div id="uploadedPhotosContainer" class="uploaded-photos-preview"></div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button onclick="closeReviewModal()" class="btn btn-outline btn-block">Batal</button>
+        <button onclick="submitShopeeReview()" class="btn btn-primary btn-block">Kirim Penilaian &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="wave-divider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><g fill="#97332D"><path d="M0 0v88C140 88 180 12 320 12 420 12 460 56 500 56c40 0 80-44 180-44 140 0 180 76 320 76V0Z" opacity=".5"/><path d="M0 0v36C125 36 160 84 285 84 410 84 440 20 500 20c60 0 90 64 215 64 125 0 160-48 285-48V0Z" opacity=".5"/><path d="M0 0v64C166.7 64 250 18 500 18s333.3 46 500 46V0Z" opacity=".5"/><path d="M0 0v46C125 14 250 14 375 46c62.5 16 95 26 125 26s62.5-10 125-26C750 14 875 14 1000 46V0Z"/></g></svg>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Kriuk.in. Hak Cipta Dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- script -->
+  <script src="../shared/app.js"></script>
+  <script src="produk-detail.js?v=2"></script>
+</body>
+</html>

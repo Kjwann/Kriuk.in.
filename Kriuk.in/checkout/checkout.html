@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout & Pembayaran - Kriuk.in</title>
+  <link rel="stylesheet" href="checkout.css">
+</head>
+<body>
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">Kriuk<span class="brand-dot">.in</span></a>
+
+        <div class="header-search" style="visibility: hidden; pointer-events: none;">
+          <input type="text" tabindex="-1">
+        </div>
+
+        <nav class="nav-links">
+          <a href="../index.html" class="nav-link">Beranda</a>
+          <a href="../katalog/katalog.html" class="nav-link">Katalog Produk</a>
+          <a href="../about/about.html" class="nav-link">About Us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a href="../keranjang/keranjang.html" class="btn btn-outline btn-sm">&larr; Kembali ke Keranjang</a>
+          <div id="authNavArea"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- stepper -->
+  <div class="stepper-bar">
+    <div class="container stepper-center">
+      <div class="stepper-steps">
+        <span class="step-done">✓ 1. Keranjang</span>
+        <span class="step-arrow">&rarr;</span>
+        <span class="step-active">2. Pengiriman & Pembayaran</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- form pengiriman & ringkasan -->
+  <div class="main-content">
+    <div class="container">
+      <div class="checkout-layout">
+        
+        <!-- alamat & kurir -->
+        <div>
+          <div class="card card-p-28 mb-24">
+            <div class="card-header-flex">
+              <h3 class="card-section-title">Alamat Pengiriman</h3>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nama Penerima</label>
+              <input type="text" id="shipName" class="form-input">
+            </div>
+
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label class="form-label">Nomor WhatsApp / HP</label>
+                <input type="tel" id="shipPhone" class="form-input">
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kota / Kecamatan</label>
+                <input type="text" id="shipCity" class="form-input" value="Jakarta Selatan, Kebayoran Baru">
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Alamat Lengkap</label>
+              <textarea id="shipAddress" rows="3" class="form-input form-textarea"></textarea>
+            </div>
+          </div>
+
+          <div class="card card-p-28 mb-24">
+            <h3 class="card-section-title mb-16">Pilih Jasa Pengiriman</h3>
+            
+            <div class="courier-list">
+              <label class="courier-option selected" onclick="selectCourierBox(this)">
+                <div class="courier-left">
+                  <input type="radio" name="courier" value="12000" checked onchange="updateShippingCost(12000, 'JNE Reguler')" class="courier-radio">
+                  <div>
+                    <strong class="courier-name">JNE Reguler (2 - 3 Hari)</strong>
+                    <div class="courier-desc">Ekspedisi standar dengan asuransi pengiriman</div>
+                  </div>
+                </div>
+                <span class="courier-price">Rp 12.000</span>
+              </label>
+
+              <label class="courier-option" onclick="selectCourierBox(this)">
+                <div class="courier-left">
+                  <input type="radio" name="courier" value="18000" onchange="updateShippingCost(18000, 'Instant Express - Same Day')" class="courier-radio">
+                  <div>
+                    <strong class="courier-name">Instant Express - Same Day (Cepat Sampai)</strong>
+                    <div class="courier-desc">Kurir motor langsung kirim dengan live tracking</div>
+                  </div>
+                </div>
+                <span class="courier-price">Rp 18.000</span>
+              </label>
+
+              <label class="courier-option" onclick="selectCourierBox(this)">
+                <div class="courier-left">
+                  <input type="radio" name="courier" value="25000" onchange="updateShippingCost(25000, 'GoSend Instant')" class="courier-radio">
+                  <div>
+                    <strong class="courier-name">GoSend Instant (Hari Ini Tiba)</strong>
+                    <div class="courier-desc">Khusus area Jabodetabek & Malang</div>
+                  </div>
+                </div>
+                <span class="courier-price">Rp 25.000</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="card card-p-24">
+            <label class="form-label">Catatan Tambahan untuk Penjual (Opsional)</label>
+            <input type="text" id="orderNote" class="form-input" placeholder="Contoh: Tolong packing bubble wrap lebih tebal ya...">
+          </div>
+        </div>
+
+        <!-- ringkasan pembayaran -->
+        <div>
+          <div class="order-summary-card">
+            <h3 class="summary-heading">Rincian Pembayaran</h3>
+
+            <div id="checkoutItemsList" class="checkout-items-box"></div>
+
+            <div class="summary-row">
+              <span>Subtotal Produk</span>
+              <strong id="chkSubtotal">Rp 0</strong>
+            </div>
+
+            <div class="summary-row">
+              <span>Ongkos Kirim (<span id="chkCourierName">JNE Reguler</span>)</span>
+              <strong id="chkShipping">Rp 12.000</strong>
+            </div>
+
+            <div class="summary-total">
+              <span>Total yang Harus Dibayar</span>
+              <span id="chkTotal" class="text-primary">Rp 0</span>
+            </div>
+
+            <button onclick="openMidtransPopup()" class="btn btn-primary btn-block btn-lg btn-scale mt-24">
+              Bayar Sekarang &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- modal pembayaran -->
+  <div id="midtransPopupModal" class="modal-overlay">
+    <div class="modal-card midtrans-modal animate-scale-in">
+      <div class="midtrans-header">
+        <div>
+          <div class="midtrans-subtitle">MIDTRANS SECURE PAYMENT</div>
+          <div class="midtrans-merchant">Kriuk.in Official Store</div>
+        </div>
+        <button onclick="closeMidtransPopup()" class="midtrans-close">✕</button>
+      </div>
+
+      <div class="midtrans-amount-bar">
+        <div>
+          <div class="midtrans-label">Total Tagihan</div>
+          <div class="midtrans-total" id="popupTotalAmount">Rp 0</div>
+        </div>
+        <div class="text-right">
+          <div class="midtrans-label">Batas Waktu</div>
+          <div class="midtrans-timer" id="popupTimer">14:59</div>
+        </div>
+      </div>
+
+      <div class="midtrans-body">
+        <div class="midtrans-tabs">
+          <button class="midtrans-tab active" onclick="switchMidtransTab('qris', this)">QRIS</button>
+          <button class="midtrans-tab" onclick="switchMidtransTab('va', this)">Virtual Account</button>
+          <button class="midtrans-tab" onclick="switchMidtransTab('ewallet', this)">E-Wallet</button>
+        </div>
+
+        <!-- tab qris -->
+        <div id="mtPaneQris" class="midtrans-pane active text-center">
+          <p class="midtrans-hint">Scan kode QRIS di bawah ini menggunakan GoPay, OVO, DANA, ShopeePay, atau Mobile Banking:</p>
+          <div class="midtrans-qr-box">
+            <!-- kode qr -->
+            <svg viewBox="0 0 100 100" width="160" height="160" style="margin: 0 auto; display: block;">
+              <rect width="100" height="100" fill="#FFF5D6"/>
+              <rect x="5" y="5" width="26" height="26" fill="#121b2e" rx="3"/>
+              <rect x="9" y="9" width="18" height="18" fill="#FFF5D6" rx="2"/>
+              <rect x="13" y="13" width="10" height="10" fill="#97332D" rx="1"/>
+              <rect x="69" y="5" width="26" height="26" fill="#121b2e" rx="3"/>
+              <rect x="73" y="9" width="18" height="18" fill="#FFF5D6" rx="2"/>
+              <rect x="77" y="13" width="10" height="10" fill="#97332D" rx="1"/>
+              <rect x="5" y="69" width="26" height="26" fill="#121b2e" rx="3"/>
+              <rect x="9" y="73" width="18" height="18" fill="#FFF5D6" rx="2"/>
+              <rect x="13" y="77" width="10" height="10" fill="#97332D" rx="1"/>
+              <rect x="36" y="8" width="6" height="6" fill="#121b2e"/>
+              <rect x="46" y="8" width="6" height="6" fill="#121b2e"/>
+              <rect x="56" y="8" width="6" height="6" fill="#121b2e"/>
+              <rect x="36" y="18" width="6" height="6" fill="#121b2e"/>
+              <rect x="46" y="24" width="6" height="6" fill="#121b2e"/>
+              <rect x="56" y="18" width="6" height="6" fill="#121b2e"/>
+              <rect x="8" y="38" width="6" height="6" fill="#121b2e"/>
+              <rect x="18" y="46" width="6" height="6" fill="#121b2e"/>
+              <rect x="28" y="38" width="6" height="6" fill="#121b2e"/>
+              <rect x="38" y="46" width="6" height="6" fill="#121b2e"/>
+              <rect x="48" y="38" width="6" height="6" fill="#121b2e"/>
+              <rect x="58" y="46" width="6" height="6" fill="#121b2e"/>
+              <rect x="68" y="38" width="6" height="6" fill="#121b2e"/>
+              <rect x="78" y="46" width="6" height="6" fill="#121b2e"/>
+              <rect x="86" y="38" width="6" height="6" fill="#121b2e"/>
+              <rect x="36" y="60" width="6" height="6" fill="#121b2e"/>
+              <rect x="46" y="70" width="6" height="6" fill="#121b2e"/>
+              <rect x="56" y="60" width="6" height="6" fill="#121b2e"/>
+              <rect x="68" y="70" width="6" height="6" fill="#121b2e"/>
+            </svg>
+          </div>
+          <div class="midtrans-nmid">NMID: ID10293847561 • Kriuk.in Official</div>
+          <button onclick="completeMidtransOrder('QRIS / Midtrans')" class="btn btn-primary btn-block mt-16">
+            Konfirmasi Sudah Bayar QRIS &rarr;
+          </button>
+        </div>
+
+        <!-- tab virtual account -->
+        <div id="mtPaneVa" class="midtrans-pane">
+          <div class="bank-btn-group">
+            <button class="btn btn-outline btn-sm" onclick="setVaBank('BCA', '8273 0812 3456 7890')">BCA</button>
+            <button class="btn btn-outline btn-sm" onclick="setVaBank('Mandiri', '8910 0812 3456 7890')">Mandiri</button>
+            <button class="btn btn-outline btn-sm" onclick="setVaBank('BRI', '1288 0812 3456 7890')">BRI</button>
+          </div>
+          <div class="midtrans-va-box">
+            <div class="midtrans-label">Nomor Virtual Account <strong id="mtVaBank">BCA</strong>:</div>
+            <div class="midtrans-va-row">
+              <strong class="midtrans-va-num" id="mtVaNum">8273 0812 3456 7890</strong>
+              <button onclick="copyMtVa()" class="btn btn-secondary btn-sm">Salin</button>
+            </div>
+          </div>
+          <button onclick="completeMidtransOrder('Virtual Account ' + selectedVaBank)" class="btn btn-primary btn-block">
+            Saya Sudah Transfer VA &rarr;
+          </button>
+        </div>
+
+        <!-- tab e-wallet -->
+        <div id="mtPaneEwallet" class="midtrans-pane">
+          <div class="ewallet-grid">
+            <div class="ewallet-card Gopay" onclick="completeMidtransOrder('GoPay')">GoPay</div>
+            <div class="ewallet-card ovo" onclick="completeMidtransOrder('OVO')">OVO</div>
+            <div class="ewallet-card shopeepay" onclick="completeMidtransOrder('ShopeePay')">ShopeePay</div>
+          </div>
+          <button onclick="completeMidtransOrder('E-Wallet')" class="btn btn-primary btn-block mt-16">
+            Bayar via E-Wallet Sekarang &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="wave-divider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><g fill="#97332D"><path d="M0 0v88C140 88 180 12 320 12 420 12 460 56 500 56c40 0 80-44 180-44 140 0 180 76 320 76V0Z" opacity=".5"/><path d="M0 0v36C125 36 160 84 285 84 410 84 440 20 500 20c60 0 90 64 215 64 125 0 160-48 285-48V0Z" opacity=".5"/><path d="M0 0v64C166.7 64 250 18 500 18s333.3 46 500 46V0Z" opacity=".5"/><path d="M0 0v46C125 14 250 14 375 46c62.5 16 95 26 125 26s62.5-10 125-26C750 14 875 14 1000 46V0Z"/></g></svg>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Kriuk.in. Hak Cipta Dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- script -->
+  <script src="../shared/app.js"></script>
+  <script src="checkout.js"></script>
+</body>
+</html>

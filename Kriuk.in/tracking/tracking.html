@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lacak Pengiriman Pesanan - Kriuk.in</title>
+  <link rel="stylesheet" href="tracking.css">
+  
+</head>
+<body class="tracking-page-bg">
+
+  <!-- header -->
+  <header class="site-header no-print">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">Kriuk<span class="brand-dot">.in</span></a>
+
+        <div class="header-search" style="visibility: hidden; pointer-events: none;">
+          <input type="text" tabindex="-1">
+        </div>
+
+        <nav class="nav-links">
+          <a href="../index.html" class="nav-link">Beranda</a>
+          <a href="../katalog/katalog.html" class="nav-link">Katalog Produk</a>
+          <a href="../about/about.html" class="nav-link">About Us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="cart-btn-wrap">
+            <a href="../keranjang/keranjang.html" class="cart-icon-btn" title="Keranjang Belanja">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <div id="authNavArea"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- konten utama -->
+  <main class="container pt-20 mt-20">
+    
+    <!-- tombol kembali -->
+    <div class="no-print mb-16">
+      <a href="../akun/akun.html" class="btn btn-outline btn-sm" style="background:#FFF5D6;">
+        &larr; Kembali ke Riwayat Pesanan Saya
+      </a>
+    </div>
+
+    <!-- info invoice pesanan -->
+    <div class="tracking-header-card">
+      <div>
+        <div style="display:flex; align-items:center; gap:12px; margin-bottom:6px;">
+          <h1 style="font-size:1.35rem; font-weight:800; color:#4A1815; margin:0;">Rincian Belanja & Lacak Pengiriman</h1>
+          <!-- Dynamic Status Badge -->
+          <span id="headerStatusBadge" class="badge badge-amber">Memuat...</span>
+        </div>
+        <p style="margin:0; font-size:0.86rem; color:#97332D;">
+          Pantau status penyiapan dapur, rute kurir, dan bukti serah terima pesanan snack Anda secara otomatis.
+        </p>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:20px; flex-wrap:wrap;">
+        <div>
+          <span style="font-size:0.75rem; text-transform:uppercase; color:#97332D; font-weight:700; display:block;">No. Invoice</span>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <strong id="invoiceNumberDisplay" style="font-size:0.95rem; color:#97332D;">INV-20261122-SK8842</strong>
+            <button onclick="copyInvoiceNo()" class="btn btn-sm btn-outline no-print" style="padding:4px 8px; font-size:0.75rem;" title="Salin No. Invoice">Salin</button>
+          </div>
+        </div>
+
+        <div style="width:1px; height:32px; background:#e2e8f0;" class="no-print"></div>
+
+        <div>
+          <span style="font-size:0.75rem; text-transform:uppercase; color:#97332D; font-weight:700; display:block;">Waktu Pemesanan</span>
+          <span id="orderDateDisplay" style="font-size:0.9rem; font-weight:600; color:#4A1815;">22 Nov 2026, 14:30 WIB</span>
+        </div>
+
+        <!-- cetak invoice -->
+        <button onclick="window.print()" class="btn btn-secondary btn-sm no-print" style="margin-left:8px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+          Cetak Invoice
+        </button>
+      </div>
+    </div>
+
+    <!-- Layout 2 Kolom (Kiri ~65%, Kanan ~35%) -->
+    <div class="checkout-layout">
+      
+      <!-- KOLOM KIRI: STEPPER, PETA VECTOR LIVE, TIMELINE, DAFTAR BELANJA -->
+      <div>
+        
+        <!-- CARD A: STATUS PENGIRIMAN DENGAN STEPPER PROGRESS -->
+        <div class="card card-p-28 mb-24">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px;">
+            <h2 style="font-size:1.1rem; font-weight:800; color:#4A1815; margin:0;">Status Pengiriman</h2>
+          </div>
+
+          <!-- Stepper 3 Tahap Horizontal -->
+          <div class="stepper-progress-track">
+            <div class="stepper-line-bg">
+              <div class="stepper-line-fill" id="stepperProgressLine"></div>
+            </div>
+
+            <div class="stepper-grid-3">
+              <!-- Step 1 -->
+              <div class="stepper-node">
+                <div class="step-circle" id="circleStep1">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+                </div>
+                <span class="step-label" id="labelStep1">1. Pesanan Dikemas</span>
+              </div>
+
+              <!-- Step 2 -->
+              <div class="stepper-node">
+                <div class="step-circle" id="circleStep2">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M15 6h2l3 4v5h-2M8 17.5h8M5.5 15V9.5A1.5 1.5 0 0 1 7 8h5v7"/><path d="M3 6h5v4H3z"/></svg>
+                </div>
+                <span class="step-label" id="labelStep2">2. Paket Disiapkan</span>
+              </div>
+
+              <!-- Step 3 -->
+              <div class="stepper-node">
+                <div class="step-circle" id="circleStep3">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+                </div>
+                <span class="step-label" id="labelStep3">3. Pesanan Tiba</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL KONDISIONAL BERDASARKAN STATUS -->
+          <!-- State 1: Pesanan Diproses -->
+          <div id="panelDiproses" class="hidden mt-16">
+            <div style="background:#fffbeb; border:1px solid #fde68a; border-radius:14px; padding:18px; display:flex; gap:16px; align-items:flex-start;">
+              <div style="width:44px; height:44px; border-radius:12px; background:#fef3c7; color:#d97706; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+              </div>
+              <div>
+                <h4 style="margin:0 0 4px 0; font-size:0.95rem; font-weight:700; color:#4A1815;">Snack Sedang Dikemas Dapur Kriuk.in</h4>
+                <p style="margin:0; font-size:0.84rem; color:#475569; line-height:1.5;">
+                  Pesanan keripik Anda sedang dipacking rapi dengan bubble wrap tebal dan kardus khusus agar tetap utuh dan renyah. Peta pelacakan live kurir akan aktif otomatis sesaat lagi saat paket diserahkan ke kurir pengantar.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- State 2: Menuju Lokasi (Vector Map + Courier Bar) -->
+          <div id="panelMenujuLokasi" class="hidden mt-16">
+            <!-- Peta Vektor Rute Malang (Adaptasi Tema Kriuk.in) -->
+            <div class="map-frame-box">
+              <!-- Top Left Floating ETA Badge -->
+              <div style="position:absolute; top:12px; left:12px; z-index:20; background:rgba(255, 228, 161,0.95); backdrop-filter:blur(4px); border-radius:12px; padding:8px 14px; border:1px solid #cbd5e1; box-shadow:0 4px 12px rgba(0,0,0,0.08); display:flex; align-items:center; gap:10px;">
+                <span class="status-dot-online" style="background:#97332D;"></span>
+                <div>
+                  <span style="display:block; font-size:0.68rem; text-transform:uppercase; font-weight:800; color:#97332D;">Live GPS Tracking</span>
+                  <span style="font-size:0.86rem; font-weight:700; color:#4A1815;">Estimasi tiba dalam <strong style="color:#97332D;">12 - 18 menit</strong></span>
+                </div>
+              </div>
+
+              <!-- SVG Illustrated Street Map -->
+              <svg width="100%" height="100%" viewBox="0 0 800 340" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <!-- Base Land -->
+                <rect width="800" height="340" fill="#F4EFE6"/>
+                
+                <!-- Taman Hijau -->
+                <rect x="70" y="35" width="140" height="100" rx="14" fill="#DDECD8"/>
+                <rect x="520" y="180" width="160" height="120" rx="14" fill="#DDECD8"/>
+                <circle cx="390" cy="70" r="45" fill="#DDECD8"/>
+
+                <!-- Sungai Brantas -->
+                <path d="M 660 -10 C 640 80, 700 150, 670 240 C 650 300, 680 330, 670 360" fill="none" stroke="#D0E8EE" stroke-width="24" stroke-linecap="round"/>
+
+                <!-- Blok Bangunan Kota -->
+                <rect x="240" y="30" width="100" height="65" rx="8" fill="#E8E2D6"/>
+                <rect x="460" y="35" width="130" height="80" rx="8" fill="#E8E2D6"/>
+                <rect x="60" y="175" width="140" height="110" rx="8" fill="#E8E2D6"/>
+                <rect x="255" y="210" width="115" height="90" rx="8" fill="#E8E2D6"/>
+                <rect x="405" y="135" width="90" height="65" rx="8" fill="#E8E2D6"/>
+
+                <!-- Jalan Sekunder -->
+                <g stroke="#FFF5D6" stroke-width="10" stroke-linecap="round" fill="none">
+                  <path d="M -20 150 L 820 150"/>
+                  <path d="M 225 -10 L 225 350"/>
+                  <path d="M 390 -10 L 390 350"/>
+                  <path d="M 505 -10 L 505 350"/>
+                  <path d="M -20 265 L 505 265"/>
+                </g>
+
+                <!-- Jalan Arteri Utama -->
+                <path d="M 110 240 L 225 240 L 225 150 L 450 150 L 580 110 L 635 110" fill="none" stroke="#E5DEC9" stroke-width="18" stroke-linecap="round"/>
+                <path d="M 110 240 L 225 240 L 225 150 L 450 150 L 580 110 L 635 110" fill="none" stroke="#FFF5D6" stroke-width="14" stroke-linecap="round"/>
+
+                <!-- Nama Jalan -->
+                <text x="275" y="142" fill="#786e66" font-size="10" font-family="sans-serif" font-weight="700">JL. KAWI SELATAN</text>
+                <text x="525" y="96" fill="#786e66" font-size="10" font-family="sans-serif" font-weight="700">JL. TANIMBAR</text>
+                <text x="140" y="115" fill="#587e50" font-size="10" font-family="sans-serif" font-weight="600">Alun-Alun Kota</text>
+
+                <!-- Rute yang sudah dilalui (Solid Blue) -->
+                <path d="M 135 240 L 225 240 L 225 150 L 385 150" fill="none" stroke="#97332D" stroke-width="6" stroke-linecap="round"/>
+
+                <!-- Sisa Rute yang Sedang Dituju (Animated Dashed) -->
+                <path class="dash-route" d="M 385 150 L 450 150 L 580 110 L 635 110" fill="none" stroke="#97332D" stroke-width="5" stroke-linecap="round" opacity="0.85"/>
+
+                <!-- TITIK AWAL: Gudang Kriuk.in (Kiri) -->
+                <g transform="translate(135, 240)">
+                  <circle cx="0" cy="0" r="14" fill="#FFF5D6" stroke="#4A1815" stroke-width="2.5"/>
+                  <rect x="-5" y="-5" width="10" height="10" rx="2" fill="#4A1815"/>
+                  <g transform="translate(-48, 20)">
+                    <rect x="0" y="0" width="96" height="22" rx="6" fill="#4A1815"/>
+                    <text x="48" y="14.5" text-anchor="middle" fill="#FFF5D6" font-size="10" font-family="sans-serif" font-weight="700">Sentra Kriuk.in</text>
+                  </g>
+                </g>
+
+                <!-- TITIK TUJUAN: Alamat Pembeli (Kanan) -->
+                <g transform="translate(635, 110)">
+                  <ellipse cx="0" cy="4" rx="10" ry="4" fill="rgba(15,23,42,0.2)"/>
+                  <path d="M 0 -34 C -11 -34 -19 -26 -19 -15 C -19 -3 0 2 0 2 C 0 2 19 -3 19 -15 C 19 -26 11 -34 0 -34 Z" fill="#d97706" stroke="#FFF5D6" stroke-width="2.5"/>
+                  <circle cx="0" cy="-16" r="6" fill="#4A1815"/>
+                  <g transform="translate(-54, 10)">
+                    <rect x="0" y="0" width="108" height="22" rx="6" fill="#FFF5D6" stroke="#d97706" stroke-width="1.5"/>
+                    <text x="54" y="14.5" text-anchor="middle" fill="#4A1815" font-size="10" font-family="sans-serif" font-weight="700">Alamat Rumahmu</text>
+                  </g>
+                </g>
+              </svg>
+
+              <!-- LIVE COURIER MARKER OVERLAY DI TENGAH JALAN -->
+              <div style="position:absolute; left:48%; top:43%; transform:translate(-50%, -50%); z-index:25; display:flex; flex-direction:column; align-items:center;">
+                <div class="courier-pulse-marker" style="width:46px; height:46px; border-radius:50%; background:#97332D; color:#FFF5D6; border:3px solid #FFF5D6; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 20px rgba(37,99,235,0.4);">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M15 6h2l3 4v5h-2M8 17.5h8M5.5 15V9.5A1.5 1.5 0 0 1 7 8h5v7"/></svg>
+                </div>
+                <span style="margin-top:4px; padding:2px 8px; border-radius:99px; background:#97332D; color:#FFF5D6; font-size:10px; font-weight:800; box-shadow:0 2px 6px rgba(0,0,0,0.2); white-space:nowrap;">
+                  Kurir • 1.2 km lagi
+                </span>
+              </div>
+            </div>
+
+            <!-- COURIER PROFILE BAR -->
+            <div class="courier-info-bar">
+              <div class="courier-profile">
+                <div class="courier-avatar-box">
+                  BS
+                  <span class="courier-online-dot"></span>
+                </div>
+                <div>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <strong style="font-size:0.95rem; color:#4A1815;">Budi Santoso</strong>
+                    <span style="font-size:0.75rem; font-weight:700; background:#FFF5D6; padding:2px 8px; border-radius:6px; color:#334155;">N 4829 AB</span>
+                  </div>
+                  <div style="font-size:0.8rem; color:#97332D; margin-top:2px;">
+                    <span style="color:#97332D; font-weight:700;">Instant Express</span> • ★ 4.9 (1.200+ Antaran Sukses)
+                  </div>
+                </div>
+              </div>
+
+              <!-- Tombol Chat & Telepon -->
+              <div style="display:flex; gap:10px;">
+                <button onclick="openChatModal()" class="btn btn-outline btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  Chat Kurir
+                </button>
+                <button onclick="App.showToast('Panggilan Terenkripsi', 'Menghubungkan ke kurir Budi Santoso...', 'info')" class="btn btn-primary btn-sm">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  Telepon
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- State 3: Pesanan Tiba -->
+          <div id="panelTiba" class="hidden mt-16">
+            <div style="background:#ecfdf5; border:1px solid #a7f3d0; border-radius:14px; padding:18px; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+              <div style="display:flex; align-items:center; gap:16px;">
+                <div style="width:48px; height:48px; border-radius:14px; background:#10b981; color:#FFF5D6; display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:1.4rem;">
+                  ✓
+                </div>
+                <div>
+                  <span style="font-size:0.75rem; text-transform:uppercase; font-weight:800; color:#059669;">Paket Diterima</span>
+                  <h4 style="margin:2px 0 4px 0; font-size:0.98rem; font-weight:700; color:#065f46;">Pesanan telah sampai dan diterima dengan baik</h4>
+                  <p style="margin:0; font-size:0.82rem; color:#047857;" id="deliveredReceiptNote">
+                    Diterima langsung di alamat tujuan • Diantar oleh Budi Santoso (Instant Express)
+                  </p>
+                </div>
+              </div>
+              <button onclick="openProofModal()" class="btn btn-outline btn-sm" style="background:#FFF5D6; border-color:#a7f3d0; color:#065f46;">
+                Lihat Bukti Foto
+              </button>
+            </div>
+          </div>
+
+          <!-- RIWAYAT PERJALANAN PAKET (TIMELINE LOG) -->
+          <div class="timeline-track-wrap">
+            <h3 style="font-size:0.95rem; font-weight:700; color:#4A1815; margin:0 0 16px 0;">Riwayat Perjalanan Paket</h3>
+            <div id="timelineContainer"></div>
+          </div>
+        </div>
+
+        <!-- CARD B: DAFTAR BELANJAAN SESUAI PESANAN -->
+        <div class="card card-p-28">
+          <div style="display:flex; align-items:center; justify-content:space-between; padding-bottom:14px; border-bottom:1px solid rgba(151, 51, 45, 0.24); margin-bottom:14px;">
+            <div style="display:flex; align-items:center; gap:10px;">
+              <h3 style="font-size:1.05rem; font-weight:800; color:#4A1815; margin:0;">Daftar Belanjaan</h3>
+              <span class="badge badge-primary" id="orderItemsCountBadge">0 Produk</span>
+            </div>
+            <span style="font-size:0.8rem; color:#97332D;">Kriuk.in Official Store</span>
+          </div>
+
+          <div id="trackingItemsList" style="display:flex; flex-direction:column; gap:14px;"></div>
+        </div>
+
+      </div>
+
+      <!-- KOLOM KANAN: DETAIL PENGIRIMAN, PEMBAYARAN & TINDAKAN -->
+      <div>
+        
+        <!-- CARD C: DETAIL PENGIRIMAN -->
+        <div class="card card-p-24 mb-20">
+          <h3 style="font-size:1rem; font-weight:800; color:#4A1815; margin:0 0 14px 0; padding-bottom:12px; border-bottom:1px solid rgba(151, 51, 45, 0.24);">
+            Detail Pengiriman
+          </h3>
+
+          <div style="display:flex; flex-direction:column; gap:12px; font-size:0.86rem;">
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:#97332D;">Kurir Pengiriman:</span>
+              <strong id="trackCourierName" style="color:#4A1815;">Instant Express - Same Day</strong>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <span style="color:#97332D;">No. Resi:</span>
+              <div style="display:flex; align-items:center; gap:6px;">
+                <strong id="trackResiNum" style="color:#4A1815;">KRK982736154</strong>
+                <button onclick="copyResiNo()" class="btn btn-outline btn-sm no-print" style="padding:2px 8px; font-size:0.75rem;">Salin</button>
+              </div>
+            </div>
+
+            <div style="padding-top:12px; border-top:1px solid rgba(151, 51, 45, 0.24);">
+              <span style="display:block; color:#97332D; margin-bottom:6px;">Alamat Penerima:</span>
+              <div style="background:#FFF5D6; padding:12px; border-radius:10px; border:1px solid rgba(151, 51, 45, 0.24);">
+                <strong id="trackRecipientName" style="font-size:0.9rem; color:#4A1815; display:block;">Pelanggan Kriuk</strong>
+                <p id="trackAddressText" style="margin:4px 0 0 0; font-size:0.82rem; color:#475569; line-height:1.4;">
+                  Jl. Tanimbar No. 22, Kasin, Klojen, Kota Malang
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CARD D: RINCIAN PEMBAYARAN -->
+        <div class="card card-p-24 mb-20">
+          <h3 style="font-size:1rem; font-weight:800; color:#4A1815; margin:0 0 14px 0; padding-bottom:12px; border-bottom:1px solid rgba(151, 51, 45, 0.24);">
+            Rincian Pembayaran
+          </h3>
+
+          <div style="display:flex; flex-direction:column; gap:10px; font-size:0.86rem;">
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:#97332D;">Metode Pembayaran:</span>
+              <strong id="trackPaymentMethod" style="color:#4A1815;">QRIS / Midtrans</strong>
+            </div>
+
+            <div style="border-top:1px dashed #cbd5e1; margin:6px 0;"></div>
+
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:#97332D;">Subtotal Produk:</span>
+              <span id="trackSubtotalDisplay" style="font-weight:600; color:#4A1815;">Rp 0</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between;">
+              <span style="color:#97332D;">Biaya Pengiriman:</span>
+              <span id="trackShippingDisplay" style="font-weight:600; color:#4A1815;">Rp 12.000</span>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; padding-top:10px; border-top:1px solid rgba(151, 51, 45, 0.24); font-size:1rem;">
+              <strong style="color:#4A1815;">Total Tagihan:</strong>
+              <strong id="trackTotalDisplay" style="color:#97332D; font-size:1.15rem;">Rp 0</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- ACTION BUTTONS STACK -->
+        <div class="tracking-actions-stack no-print">
+          <button onclick="window.print()" class="btn btn-outline btn-block">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect width="12" height="8" x="6" y="14"/></svg>
+            Cetak / Simpan Invoice (PDF)
+          </button>
+
+          <a href="../katalog/katalog.html" class="btn btn-primary btn-block">
+            Belanja Snack Lainnya &rarr;
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <!-- popup pesanan sampai -->
+  <div id="arrivalRatingPopup" class="arrival-popup-overlay">
+    <div class="arrival-popup-card">
+      <div class="arrival-popup-icon">
+        ★
+      </div>
+      <h3 class="arrival-popup-title">Pesanan Sampai!</h3>
+      <p class="arrival-popup-desc">
+        Paket snack Kriuk.in Anda telah berhasil diantar kurir sampai tujuan dengan aman.<br><br>
+        <strong>Mau kasih rating dan ulasan sekarang?</strong>
+      </p>
+
+      <div class="arrival-popup-actions">
+        <button onclick="dismissArrivalPopup()" class="btn btn-outline btn-block">Nanti saja</button>
+        <button onclick="acceptArrivalRating()" class="btn btn-primary btn-block">Iya, Beri Rating</button>
+      </div>
+
+      <div id="arrivalRedirectTimer" style="font-size:0.78rem; color:#97332D; margin-top:14px; background:#FFF5D6; padding:8px 12px; border-radius:8px; font-weight:600; text-align:center;">
+        Pindah ke Riwayat Pesanan dalam 7s...
+      </div>
+    </div>
+  </div>
+
+  <!-- modal chat kurir -->
+  <div id="modalChat" class="modal-overlay">
+    <div class="modal-card" style="max-width:440px; padding:0; overflow:hidden;">
+      <div style="background:#97332D; color:#FFF5D6; padding:16px; display:flex; justify-content:space-between; align-items:center;">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <div style="width:36px; height:36px; border-radius:50%; background:rgba(255, 228, 161,0.2); display:flex; align-items:center; justify-content:center; font-weight:700;">BS</div>
+          <div>
+            <strong style="font-size:0.95rem;">Budi Santoso (Kurir)</strong>
+            <div style="font-size:0.75rem; color:#FFF5D6;">Instant Express • N 4829 AB</div>
+          </div>
+        </div>
+        <button onclick="closeModals()" style="background:none; border:none; color:#FFF5D6; font-size:1.2rem; cursor:pointer;">✕</button>
+      </div>
+
+      <div id="chatMessages" style="height:220px; overflow-y:auto; padding:16px; background:#FFF5D6; font-size:0.82rem; display:flex; flex-direction:column; gap:10px;">
+        <div style="align-self:flex-start; background:#FFF5D6; padding:10px 14px; border-radius:12px; border-top-left-radius:2px; border:1px solid #e2e8f0; max-width:85%; box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+          Halo Kak, pesanan Kriuk.in sudah saya ambil dari sentra gudang. Saat ini sedang meluncur ke alamat tujuan ya!
+        </div>
+      </div>
+
+      <form onsubmit="sendChat(event)" style="padding:12px; background:#FFF5D6; border-top:1px solid #e2e8f0; display:flex; gap:8px;">
+        <input type="text" id="chatInput" placeholder="Ketik pesan untuk kurir..." class="form-input" style="font-size:0.82rem; padding:8px 12px;">
+        <button type="submit" class="btn btn-primary btn-sm">Kirim</button>
+      </form>
+    </div>
+  </div>
+
+
+
+  <!-- modal bukti foto -->
+  <div id="modalProof" class="modal-overlay">
+    <div class="modal-card" style="max-width:380px;">
+      <button class="modal-close-btn" onclick="closeModals()">✕</button>
+      <h3 class="modal-title mb-6">Bukti Serah Terima Paket</h3>
+      <p class="modal-subtitle mb-16">Foto pengantaran oleh kurir Instant Express.</p>
+
+      <div style="background:#FFF5D6; padding:20px; border-radius:14px; text-align:center; border:1px solid #e2e8f0;">
+        <div style="width:64px; height:64px; border-radius:16px; background:#97332D; color:#FFF5D6; display:flex; align-items:center; justify-content:center; margin:0 auto 12px auto;">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        </div>
+        <strong style="font-size:0.9rem; color:#4A1815; display:block;">Paket Diserahkan di Pagar / Teras Rumah</strong>
+        <span style="font-size:0.75rem; color:#97332D; margin-top:4px; display:block;">Waktu: Baru Saja • Koordinat GPS Terverifikasi</span>
+      </div>
+
+      <button onclick="closeModals()" class="btn btn-primary btn-block mt-16">Tutup</button>
+    </div>
+  </div>
+
+  <!-- script -->
+  <script src="../shared/app.js"></script>
+  <script src="tracking.js"></script>
+</body>
+</html>

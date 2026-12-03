@@ -1,0 +1,16 @@
+:root {
+  --bg: #FAF7F0;
+  --merah: #97332D;
+}
+
+/* halaman redirect */
+body {
+  font-family: sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+  background: var(--bg);
+  color: var(--merah);
+}

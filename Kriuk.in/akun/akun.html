@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akun Saya & Riwayat Pesanan - Kriuk.in</title>
+  <link rel="stylesheet" href="akun.css">
+</head>
+<body class="bg-page">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="../index.html" class="brand-logo">Kriuk<span class="brand-dot">.in</span></a>
+
+        <div class="header-search" style="visibility: hidden; pointer-events: none;">
+          <input type="text" tabindex="-1">
+        </div>
+
+        <nav class="nav-links">
+          <a href="../index.html" class="nav-link">Beranda</a>
+          <a href="../katalog/katalog.html" class="nav-link">Katalog Produk</a>
+          <a href="../about/about.html" class="nav-link">About Us</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="cart-btn-wrap">
+            <a href="../keranjang/keranjang.html" class="cart-icon-btn" title="Keranjang Belanja">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <span class="cart-count">0</span>
+            </a>
+          </div>
+          <div id="authNavArea"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- portal akun -->
+  <div class="portal-layout">
+    
+    <!-- sidebar -->
+    <aside class="portal-sidebar">
+      <div class="sidebar-brand-box">
+        <div class="sidebar-user-row">
+          <img id="sidebarAvatarImg" src="../images/avatar-default.png" onerror="this.onerror=null; this.src=App.getProductImage({id:1, name:'Pelanggan'});" class="sidebar-avatar">
+          <div>
+            <h4 class="sidebar-username" id="sidebarUserName">Pelanggan</h4>
+            <span class="sidebar-user-role">Pelanggan Terverifikasi</span>
+          </div>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#profil" class="sidebar-item active" onclick="switchAccountTab('profil', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/>
+          </svg>
+          Edit Profil & Foto
+        </a>
+        <a href="#alamat" class="sidebar-item" onclick="switchAccountTab('alamat', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+          </svg>
+          Alamat Pengiriman
+        </a>
+        <a href="#pesanan" class="sidebar-item" onclick="switchAccountTab('pesanan', this)">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+          </svg>
+          Pesanan Saya & Lacak
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button onclick="App.logout()" class="sidebar-item btn-sidebar-logout">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/>
+          </svg>
+          Keluar dari Akun
+        </button>
+      </div>
+    </aside>
+
+    <!-- konten utama -->
+    <main class="portal-body">
+      
+      <!-- tab profil -->
+      <div id="tabProfil" class="account-tab-content">
+        <div class="portal-topbar">
+          <div>
+            <h2 class="portal-heading">Edit Akun & Foto Profil</h2>
+            <p class="portal-subtext">Ubah foto profil, nama lengkap, kontak, dan alamat Anda.</p>
+          </div>
+        </div>
+
+        <div class="card card-p-28 max-w-620">
+          <form onsubmit="handleProfileSave(event)">
+            <div class="avatar-upload-box">
+              <img id="previewAvatarImg" src="../images/avatar-default.png" onerror="this.onerror=null; this.src=App.getProductImage({id:1, name:'Pelanggan'});" class="avatar-preview-lg">
+              <div>
+                <label class="form-label mb-6">Ganti Foto Profil</label>
+                <input type="file" id="avatarFileInput" accept="image/*" onchange="previewAvatarUpload(event)" class="file-input-sm">
+                <div class="file-hint">Pilih gambar JPG/PNG dari perangkat Anda.</div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Nama Lengkap</label>
+              <input type="text" id="accName" class="form-input" required>
+            </div>
+
+            <div class="grid-2-col">
+              <div class="form-group">
+                <label class="form-label">Email</label>
+                <input type="email" id="accEmail" class="form-input" required>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Nomor WhatsApp / HP</label>
+                <input type="tel" id="accPhone" class="form-input" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Alamat Lengkap</label>
+              <textarea id="accAddress" rows="2" class="form-input form-textarea"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-scale mt-8">Simpan Perubahan Akun</button>
+          </form>
+        </div>
+
+        <div class="card card-p-28 max-w-620" style="margin-top: 24px;">
+          <h3 style="font-size: 1.15rem; font-weight: 800; color: #4A1815; margin: 0 0 6px 0;">Ganti Password</h3>
+          <p style="font-size: 0.86rem; color: #97332D; margin: 0 0 20px 0;">Perbarui kata sandi akun Anda secara berkala untuk menjaga keamanan.</p>
+
+          <form id="changePasswordForm" onsubmit="handlePasswordChange(event)">
+            <div class="form-group">
+              <label class="form-label">Password Sekarang</label>
+              <div class="form-input-wrap">
+                <span class="input-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input type="password" id="currentPassword" class="form-input has-icon has-action" placeholder="Masukkan password sekarang" required>
+                <button type="button" class="input-action-btn" onclick="toggleProfilePassword('currentPassword', this)" title="Lihat/Sembunyikan Password">
+                  <svg class="icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="icon eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                    <line x1="2" x2="22" y1="2" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password Baru</label>
+              <div class="form-input-wrap">
+                <span class="input-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input type="password" id="newPassword" class="form-input has-icon has-action" placeholder="Masukkan password baru" required>
+                <button type="button" class="input-action-btn" onclick="toggleProfilePassword('newPassword', this)" title="Lihat/Sembunyikan Password">
+                  <svg class="icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="icon eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                    <line x1="2" x2="22" y1="2" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Verifikasi Password Baru</label>
+              <div class="form-input-wrap">
+                <span class="input-icon">
+                  <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                </span>
+                <input type="password" id="confirmNewPassword" class="form-input has-icon has-action" placeholder="Ulangi password baru" required>
+                <button type="button" class="input-action-btn" onclick="toggleProfilePassword('confirmNewPassword', this)" title="Lihat/Sembunyikan Password">
+                  <svg class="icon eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <svg class="icon eye-off hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
+                    <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
+                    <line x1="2" x2="22" y1="2" y2="22"/>
+                  </svg>
+                </button>
+              </div>
+              <div id="passwordMatchFeedback" style="font-size: 0.8rem; margin-top: 6px; display: none;"></div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-scale mt-8">Simpan Password Baru</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- tab alamat -->
+      <div id="tabAlamat" class="account-tab-content hidden">
+        <div class="portal-topbar">
+          <div>
+            <h2 class="portal-heading">Alamat Pengiriman Utama</h2>
+            <p class="portal-subtext">Alamat ini akan otomatis terisi saat Anda melakukan checkout.</p>
+          </div>
+        </div>
+
+        <div class="card address-active-card">
+          <div class="card-header-flex mb-10">
+            <h4 class="address-card-title">Alamat Utama Pengiriman</h4>
+            <span class="badge badge-primary">Aktif</span>
+          </div>
+          <p class="address-recipient" id="addrCardName">Pelanggan</p>
+          <p class="address-detail" id="addrCardDetail">Jl. Tanimbar No. 22, Kasin, Klojen, Kota Malang</p>
+          <button class="btn btn-outline btn-sm mt-12" onclick="switchAccountTab('profil', document.querySelectorAll('.sidebar-item')[0])">Ubah di Edit Profil</button>
+        </div>
+      </div>
+
+      <!-- tab pesanan -->
+      <div id="tabPesanan" class="account-tab-content hidden">
+        <div class="portal-topbar">
+          <div>
+            <h2 class="portal-heading">Riwayat Pesanan Saya</h2>
+            <p class="portal-subtext">Status pesanan di sini tersinkronisasi langsung dengan status di halaman tracking.</p>
+          </div>
+          <a href="../katalog/katalog.html" class="btn btn-outline btn-sm">+ Belanja Snack Lagi</a>
+        </div>
+
+        <!-- filter pesanan -->
+        <div class="card mb-20" style="padding: 16px 20px; border-radius: 14px; border: 1px solid rgba(151, 51, 45, 0.24); background: #FFF5D6;">
+          <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between;">
+            <div style="flex:1; min-width:240px; position:relative;">
+              <input type="text" id="userOrdersSearch" class="form-input" placeholder="Cari no. pesanan atau nama snack..." oninput="handleUserOrdersFilterChange()" style="padding-left:36px; font-size:0.86rem;">
+              <span style="position:absolute; left:12px; top:50%; transform:translateY(-50%); color:#97332D; pointer-events:none;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              </span>
+            </div>
+
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:0.82rem; font-weight:700; color:#97332D; white-space:nowrap;">Status:</label>
+                <select id="userOrdersFilterStatus" onchange="handleUserOrdersFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                  <option value="all">Semua Status</option>
+                  <option value="Pesanan Diproses">Pesanan Diproses</option>
+                  <option value="Menuju Lokasi">Menuju Lokasi</option>
+                  <option value="Pesanan Tiba">Pesanan Tiba / Selesai</option>
+                </select>
+              </div>
+
+              <div style="display:flex; align-items:center; gap:6px;">
+                <label style="font-size:0.82rem; font-weight:700; color:#97332D; white-space:nowrap;">Urutkan:</label>
+                <select id="userOrdersSort" onchange="handleUserOrdersFilterChange()" style="padding:7px 12px; border-radius:8px; border:1px solid #cbd5e1; font-size:0.85rem; font-weight:600; background:#FFF5D6; cursor:pointer;">
+                  <option value="newest">Waktu Terbaru</option>
+                  <option value="oldest">Waktu Terlama</option>
+                  <option value="total-desc">Total Terbesar</option>
+                  <option value="total-asc">Total Terkecil</option>
+                </select>
+              </div>
+
+              <span id="userOrdersCountBadge" class="badge badge-primary" style="font-size:0.78rem; padding:4px 10px;">0 Pesanan</span>
+            </div>
+          </div>
+        </div>
+
+        <div id="userOrdersList" class="orders-stack"></div>
+        <div id="userOrdersPaginationArea"></div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- footer -->
+  <footer class="site-footer">
+    <div class="wave-divider" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 100" preserveAspectRatio="none"><g fill="#97332D"><path d="M0 0v88C140 88 180 12 320 12 420 12 460 56 500 56c40 0 80-44 180-44 140 0 180 76 320 76V0Z" opacity=".5"/><path d="M0 0v36C125 36 160 84 285 84 410 84 440 20 500 20c60 0 90 64 215 64 125 0 160-48 285-48V0Z" opacity=".5"/><path d="M0 0v64C166.7 64 250 18 500 18s333.3 46 500 46V0Z" opacity=".5"/><path d="M0 0v46C125 14 250 14 375 46c62.5 16 95 26 125 26s62.5-10 125-26C750 14 875 14 1000 46V0Z"/></g></svg>
+    </div>
+    <div class="container">
+      <div class="footer-bottom">
+        <p>© 2026 Kriuk.in. Hak Cipta Dilindungi.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- script -->
+  <script src="../shared/app.js"></script>
+  <script src="akun.js"></script>
+</body>
+</html>
